@@ -126,9 +126,62 @@ curl -s http://127.0.0.1:8240/v1/chat/completions -H 'Content-Type: application/
 
 ### 同じネットワークの別の PC から使う
 
-設定（⚙）で「同じネットワークの別の PC から使う」にチェックを入れて「適用」。モデルが、API キーを確かめる形で起動し直します。「接続情報をコピー」に、別の PC からの接続先と API キーが入ります。キーは `_work/run/api-key`（この Mac の中だけ・自分だけが読める）にあります。キーを人に見せたり、Git に入れたりしないでください。
+モデルは 1 台の Mac に置いたままにして、同じネットワーク（家や会社の Wi-Fi・LAN）にいる別の PC の OpenCode から使えます。モデルを動かす Mac には管理ウィンドウとモデルだけ、作業する PC には OpenCode だけ、という分け方です。
 
-このとき、同じ Mac の中からつなぐときも API キーが要ります。
+```text
+OpenCode を使う PC ──（同じネットワーク・API キー）──▶ モデルを動かす Mac（管理ウィンドウ ＋ llama-server）
+```
+
+**モデルを動かす Mac ですること**
+
+1. 別の PC から使える形にする（モデルが、API キーを確かめる形で起動し直します）。窓の設定（⚙）で「同じネットワークの別の PC から使う」にチェックを入れて「適用」でも同じです
+
+   ```bash
+   zsh l2ctl.command lan-on
+   ```
+
+2. 接続先と API キーを見る
+
+   ```bash
+   zsh l2ctl.command connection --show-key
+   ```
+
+   確かめ方: 「別の PC から: http://192.168.x.x:8240/v1」のような行と、「API キー: …」の行が出る。この 2 つを、OpenCode を使う PC に写します。**API キーは合言葉です。人に見せたり、チャットや Git に貼ったりしないでください**
+
+**OpenCode を使う PC ですること**
+
+3. API キーを、キーだけを 1 行書いたファイルにして置く（`<API キー>` を、手順 2 で出たキーに置き換えます）
+
+   ```bash
+   mkdir -p ~/.config/opencode/credentials && printf '%s\n' '<API キー>' > ~/.config/opencode/credentials/l2-api-key && chmod 600 ~/.config/opencode/credentials/l2-api-key
+   ```
+
+4. [opencode/opencode.remote.example.jsonc](opencode/opencode.remote.example.jsonc) の中身を `~/.config/opencode/opencode.jsonc` に書き、`<モデルを動かしている Mac のアドレス>` を、手順 2 で出たアドレス（`192.168.x.x`）に置き換える
+
+5. つながるかを確かめる（`<アドレス>` を置き換えます）
+
+   ```bash
+   curl -s -H "Authorization: Bearer $(cat ~/.config/opencode/credentials/l2-api-key)" http://<アドレス>:8240/v1/models
+   ```
+
+   確かめ方: `"id":"qwen4"` を含む JSON が返る。そのあと OpenCode を開き直すと、モデルの一覧に出ます
+
+**知っておくこと**
+
+- API キーなし・違うキーの依頼は断られます（`401`）。確かめた結果は、キーなし 401・違うキー 401・正しいキー 200 でした（モデルを動かす Mac の LAN のアドレスあてに試しました。別の実機からの接続は、この版では試していません）
+- 別の PC から使える形にしている間は、**モデルを動かす Mac の中からつなぐときも API キーが要ります**（`verify.command` と管理ウィンドウは、自分でキーを付けます）
+- つながらないとき
+  - モデルを動かす Mac のファイアウォール（「システム設定」→「ネットワーク」→「ファイアウォール」）が入っていると、最初に「llama-server への外からの接続を許可しますか」と聞かれます。許可します
+  - モデルを動かす Mac が眠る（画面を閉じる・スリープする）と、届きません。使う間は起こしておきます
+  - Mac のアドレス（`192.168.x.x`）は、ネットワークをつなぎ直すと変わることがあります。変わったら、手順 2 をもう一度実行して、OpenCode の設定を直します
+  - 2 台が同じネットワークにいるかを確かめます（来客用の Wi-Fi などは、機器どうしの通信を止めていることがあります）
+- 使えるのは同じネットワークの中だけです。**ルーターの設定で、このポートをインターネットに出さないでください**（API キーだけが守りで、通信は暗号化されていません）
+- 一度に処理するのは 1 つです。2 人が同時に頼むと、2 人目は 1 人目が終わるまで待ちます
+- この Mac の中からだけ使える形に戻すには
+
+  ```bash
+  zsh l2ctl.command lan-off
+  ```
 
 ### コンテキストを 1M にする
 
@@ -155,10 +208,10 @@ OpenCode など ───────────▶ llama-server（:8240。Qwen
 | `LocalLLMManager.command` | 管理サーバーと窓を開く |
 | `verify.command` | 文字と画像の依頼を送って確かめる |
 | `uninstall.command` | 入れ直しの準備（「どちらを入れたか」の記録と設定を消す。L2U に入れ替えるとき・入れ直すとき） |
-| `l2ctl.command` | 管理ウィンドウのボタン（起動・停止・再起動・終了）を、ターミナルや AI から押す。`status` で状態を見る |
+| `l2ctl.command` | 管理ウィンドウのボタン（起動・停止・再起動・終了）を、ターミナルや AI から押す。`status` で状態、`lan-on`／`lan-off` で別の PC から使う・やめる、`connection` で接続先を見る |
 | `model.json` | 動かすモデルの定義（名前・ファイルの URL・大きさ・SHA-256・ポート）。L2U は `../L2U/model.json` |
 | `manager/` | 管理サーバー・画面・専用の窓 |
-| `opencode/` | OpenCode の設定の例 |
+| `opencode/` | OpenCode の設定の例（同じ Mac から・別の PC から）と、遅くしないための設定 |
 | `tests/` | 管理サーバーの試験（モデル無しで動く。`python3 -m unittest discover -s tests`） |
 | `_work/` | この Mac で作るもの（llama.cpp・設定・ログ・API キー）。L2U と共用。Git には入りません |
 

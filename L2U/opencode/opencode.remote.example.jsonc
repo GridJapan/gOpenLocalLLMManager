@@ -1,0 +1,29 @@
+{
+  // 別の PC の OpenCode から、モデルを動かしている Mac につなぐ設定の例。OpenCode を使う PC の ~/.config/opencode/opencode.jsonc に書く。
+  // <モデルを動かしている Mac のアドレス> は、その Mac で「zsh l2ctl.command connection」を実行すると「別の PC から:」の行に出る。
+  // API キーは、ここに書かない。OpenCode を使う PC に、キーだけを 1 行書いたファイル ~/.config/opencode/credentials/l2-api-key を置く（手順は L2/README.md）。
+  // 速さを落とさない使い方は L2/opencode/README.md。
+  "$schema": "https://opencode.ai/config.json",
+  "model": "l2uqwen4/qwen4unc",
+  "provider": {
+    "l2uqwen4": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Qwen4-35B-A3B Uncensored Q4_K_M（別の Mac）",
+      "options": {
+        "baseURL": "http://<モデルを動かしている Mac のアドレス>:8250/v1",
+        "apiKey": "{file:~/.config/opencode/credentials/l2-api-key}"
+      },
+      "models": {
+        "qwen4unc": {
+          "name": "Qwen4-35B-A3B Uncensored Q4_K_M",
+          "tools": true,
+          "attachment": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          // モデルを動かしている Mac の、管理ウィンドウの設定の「コンテキスト」と同じ値にする
+          "limit": { "context": 262144, "output": 16384 }
+        }
+      }
+    }
+  },
+  "compaction": { "auto": true, "buffer": "20%" }
+}

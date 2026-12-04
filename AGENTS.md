@@ -26,6 +26,14 @@
 - どちらを入れたかは、段 1 の `setup.command` が `L2/_work/installed.json` に記録する（段 1 の出力に `✔ この Mac に入れるモデル: …（L2 か L2U）`）。もう片方のフォルダのコマンドは「もう L2（L2U）を入れてあります」と出て終わりの値 1 で止まる。**その記録を手で書き換えたり消したりして通さない**
 - 入れ替えを頼まれたら、利用者に確かめてから `zsh uninstall.command --yes`（記録と設定を消す。モデルのファイルは残る。消すなら利用者に聞いてから `--delete-model`）を実行し、入れたいほうのフォルダで段 1 からやり直す
 
+## 別の PC の OpenCode から使いたいと頼まれたら
+
+[L2/README.md](L2/README.md) の「同じネットワークの別の PC から使う」のとおりに行う。モデルを動かす Mac と、OpenCode を使う PC の、どちらで作業しているかを最初に確かめる。
+
+- モデルを動かす Mac: `zsh l2ctl.command lan-on` → `zsh l2ctl.command wait` → `zsh l2ctl.command connection`（アドレスとキーのファイルの場所が出る）。**`--show-key` は AI が実行しない。** 利用者に自分で実行してもらい、キーをチャットに貼らないように伝える
+- OpenCode を使う PC: キーのファイル（`~/.config/opencode/credentials/l2-api-key`）は、利用者に作ってもらう（AI はキーを受け取らない）。設定ファイルは `opencode.remote.example.jsonc` を元に、アドレスを置き換えて足す。確かめは、README の手順 5 の `curl`
+- インターネットに出す設定（ルーターのポート開放など）は行わない。頼まれても、暗号化されていないことと、キーだけが守りであることを伝えて止める
+
 ## 決まり
 
 - **聞いてから行うこと**: モデル（約 34.6GiB）を落とす・Homebrew で cmake を入れる（`setup.command --yes` は cmake が無いと聞かずに `brew install cmake` を行うので、先に `command -v cmake` を見て、無ければ利用者に聞く）・利用者の OpenCode の設定ファイルを書き換える

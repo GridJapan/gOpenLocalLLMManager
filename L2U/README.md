@@ -73,6 +73,7 @@ L2 と同じ手順です。コマンドを **`L2U` フォルダで**実行しま
 | API 接続先 | `http://127.0.0.1:8250/v1`（L2 の Qwen4 は `:8240`。別のポートです） |
 | モデル名 | `qwen4unc` |
 | OpenCode | [opencode/opencode.example.jsonc](opencode/opencode.example.jsonc) の `"l2uqwen4"` を `~/.config/opencode/opencode.jsonc` の `"provider"` に足す |
+| 別の PC の OpenCode から使う | [L2 の README の「同じネットワークの別の PC から使う」](../L2/README.md#同じネットワークの別の-pc-から使う)と同じ手順を、`L2U` フォルダで。ポートは `8250`、設定例は [opencode/opencode.remote.example.jsonc](opencode/opencode.remote.example.jsonc) |
 | OpenCode で遅くしない設定 | [../L2/opencode/README.md](../L2/opencode/README.md)（L2 と同じ。接続先だけ `:8250`） |
 | L2（ふつうの版）に入れ替える | `zsh uninstall.command` のあとで、`L2` フォルダで `zsh setup.command` から |
 
