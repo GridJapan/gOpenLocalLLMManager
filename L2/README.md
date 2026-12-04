@@ -122,6 +122,8 @@ curl -s http://127.0.0.1:8240/v1/chat/completions -H 'Content-Type: application/
 
 [opencode/opencode.example.jsonc](opencode/opencode.example.jsonc) の `"l2qwen4"` を、`~/.config/opencode/opencode.jsonc` の `"provider"` に入れます。OpenCode を開き直すと、モデルの一覧に「Qwen4-35B-A3B UD-Q4_K_XL」が出ます。
 
+**速さを落とさないための設定と使い方は、[opencode/README.md](opencode/README.md) にまとめてあります**（同じセッションで続ける・思考を Low に・作業中は寝かせない・使わない MCP を付けない、など。数字つき）。
+
 ### 同じネットワークの別の PC から使う
 
 設定（⚙）で「同じネットワークの別の PC から使う」にチェックを入れて「適用」。モデルが、API キーを確かめる形で起動し直します。「接続情報をコピー」に、別の PC からの接続先と API キーが入ります。キーは `_work/run/api-key`（この Mac の中だけ・自分だけが読める）にあります。キーを人に見せたり、Git に入れたりしないでください。

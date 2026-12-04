@@ -15,7 +15,7 @@
 | 4 | 管理ウィンドウを開く: `nohup zsh ローカルLLM管理ウィンドウ.command >/dev/null 2>&1 &`（窓が開いている間、このコマンドは終わらない。裏で実行する） | `zsh l2ctl.command status` が `stopped … 準備 OK`（か `loading`・`loaded`） |
 | 5 | `zsh l2ctl.command start`、続けて `zsh l2ctl.command wait`（最初は 1 分ほど） | `✔ 読み込み済み（メモリ 約 28GB）` |
 | 6 | `zsh verify.command` | 「文字: 「2」」「画像: 「赤」」「✔ 文字も画像も答えました」 |
-| 7 | 利用者に伝える: API 接続先 `http://127.0.0.1:8240/v1`・モデル名 `qwen4`。OpenCode を使うなら `L2/opencode/opencode.example.jsonc` の `"l2qwen4"` を `~/.config/opencode/opencode.jsonc` の `"provider"` に足す（もう設定がある人のファイルは、上書きせず、足すだけにする） | 利用者が OpenCode を開き直し、モデルの一覧に「Qwen4-35B-A3B UD-Q4_K_XL」が出る |
+| 7 | 利用者に伝える: API 接続先 `http://127.0.0.1:8240/v1`・モデル名 `qwen4`。OpenCode を使うなら `L2/opencode/opencode.example.jsonc` の `"l2qwen4"` を `~/.config/opencode/opencode.jsonc` の `"provider"` に足す（もう設定がある人のファイルは、上書きせず、足すだけにする）。`"compaction"` も設定例のとおりに入れ（もう書いてあれば変えない）、[L2/opencode/README.md](L2/opencode/README.md) の「使い方で効くこと」を利用者に伝える | 利用者が OpenCode を開き直し、モデルの一覧に「Qwen4-35B-A3B UD-Q4_K_XL」が出る |
 
 ## L2 と L2U は、どちらか 1 つ
 
