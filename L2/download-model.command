@@ -55,4 +55,4 @@ done
 [ $BAD = 0 ] || exit 1
 echo
 echo "モデルを置けました。次は、管理ウィンドウを開きます:"
-echo "  zsh \"$BASE/ローカルLLM管理ウィンドウ.command\""
+echo "  zsh \"$BASE/LocalLLMManager.command\""

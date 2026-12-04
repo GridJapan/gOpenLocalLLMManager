@@ -28,7 +28,7 @@ if ! up; then
   up || { echo "✖ 管理サーバーを起動できませんでした。ログ: $WORK/logs/manager.log" >&2; tail -5 "$WORK/logs/manager.log" >&2; exit 1; }
 fi
 
-APP=$(zsh "$L2/manager/build-window.zsh" "$L2" "$WORK")
+APP=$(zsh "$L2/manager/build-window.zsh" "$BASE" "$WORK")
 OPENED=0
 if [ $STARTED = 0 ] && [ -n "$APP" ] && pgrep -f "$APP/Contents/MacOS/l2-window" >/dev/null; then
   open "$APP"   # もう開いている窓を前に出す（2 枚目は開かない）

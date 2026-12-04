@@ -29,5 +29,6 @@
       "sha256": "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6",
       "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf"
     }
-  ]
+  ],
+  "appName": "LocalLLMManager-L2"
 }

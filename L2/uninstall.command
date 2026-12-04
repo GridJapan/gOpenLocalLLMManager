@@ -26,7 +26,7 @@ fi
 L2_HOME="$L2/../$DIR_NAME" zsh "$L2/l2ctl.command" quit >/dev/null 2>&1 && sleep 4
 MODEL_DIR="$HOME/models/$(python3 "$L2/manager/modelinfo.py" "$L2/../$DIR_NAME" folder)"
 rm -f "$WORK/installed.json" "$WORK/settings.json"
-rm -rf "$WORK/run" "$WORK/ローカルLLM管理ウィンドウ.app"
+rm -rf "$WORK/run" "$WORK"/*.app(N)
 echo "✔ 記録と設定を消しました"
 if [ $YES = 0 ] && [ -d "$MODEL_DIR" ]; then
   printf "モデルのファイルも消しますか？（%s・約 34GiB。残しておけば、同じものを入れ直すときに落とし直さなくて済みます） [y/N] " "$MODEL_DIR"; read -r a

@@ -66,10 +66,10 @@ https://github.com/GridJapan/gOpenLocalLLMManager を clone して、AGENTS.md �
 
    確かめ方: 3 つのファイルに `✔` が付き、「モデルを置けました」と出る（SHA-256 を照らし合わせています）。途中で止まったら、同じコマンドをもう一度実行すると続きから落とします
 
-4. 管理ウィンドウを開く（Finder で `ローカルLLM管理ウィンドウ.command` をダブルクリックしてもよい）
+4. 管理ウィンドウを開く（Finder で `LocalLLMManager.command` をダブルクリックしてもよい）
 
    ```bash
-   zsh ローカルLLM管理ウィンドウ.command
+   zsh LocalLLMManager.command
    ```
 
    確かめ方: 「ローカルLLM管理ウィンドウ L2（Qwen4）」の窓が開く。黄色い枠（「まだ準備が終わっていません」）が出ていない
@@ -152,7 +152,7 @@ OpenCode など ───────────▶ llama-server（:8240。Qwen
 |---|---|
 | `setup.command` | Mac を確かめ、llama.cpp を `_work/llama.cpp` に作る |
 | `download-model.command` | モデルを落とし、SHA-256 を確かめる（`--check` で確かめるだけ） |
-| `ローカルLLM管理ウィンドウ.command` | 管理サーバーと窓を開く |
+| `LocalLLMManager.command` | 管理サーバーと窓を開く |
 | `verify.command` | 文字と画像の依頼を送って確かめる |
 | `uninstall.command` | 入れ直しの準備（「どちらを入れたか」の記録と設定を消す。L2U に入れ替えるとき・入れ直すとき） |
 | `l2ctl.command` | 管理ウィンドウのボタン（起動・停止・再起動・終了）を、ターミナルや AI から押す。`status` で状態を見る |
@@ -162,7 +162,7 @@ OpenCode など ───────────▶ llama-server（:8240。Qwen
 | `tests/` | 管理サーバーの試験（モデル無しで動く。`python3 -m unittest discover -s tests`） |
 | `_work/` | この Mac で作るもの（llama.cpp・設定・ログ・API キー）。L2U と共用。Git には入りません |
 
-モデルは `~/models/Qwen4-35B-A3B-UD-Q4_K_XL/` に置きます。別の場所に置くときは、環境変数 `L2_MODEL_DIR` にその場所を入れて、`download-model.command` と `ローカルLLM管理ウィンドウ.command` を実行します。
+モデルは `~/models/Qwen4-35B-A3B-UD-Q4_K_XL/` に置きます。別の場所に置くときは、環境変数 `L2_MODEL_DIR` にその場所を入れて、`download-model.command` と `LocalLLMManager.command` を実行します。
 
 ## うまくいかないとき
 

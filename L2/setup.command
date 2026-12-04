@@ -59,7 +59,7 @@ fi
 echo "✔ llama-server: $("$BIN" --version 2>&1 | grep -m1 -i -E 'version|commit' || echo "$BIN")"
 
 # 専用ウィンドウ（無くても、ブラウザーで開ける）
-if zsh "$L2/manager/build-window.zsh" "$L2" "$WORK" >/dev/null; then
+if zsh "$L2/manager/build-window.zsh" "$BASE" "$WORK" >/dev/null; then
   echo "✔ 専用ウィンドウを作りました"
 else
   echo "⚠ 専用ウィンドウを作れませんでした（$WORK/swiftc.log）。管理ウィンドウはブラウザーで開きます"

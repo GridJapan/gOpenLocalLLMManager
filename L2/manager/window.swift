@@ -1,5 +1,5 @@
 // ローカルLLM管理ウィンドウ L2 の専用ウィンドウ。管理サーバーの画面（http://127.0.0.1:…/）を 1 枚の窓に出すだけ。
-// manager/build-window.zsh がアプリの形にする（ローカルLLM管理ウィンドウ.command が自動で行う）
+// manager/build-window.zsh がアプリの形にする（LocalLLMManager.command が自動で行う）
 import Cocoa
 import WebKit
 
@@ -24,6 +24,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         window.center()
         window.setFrameAutosaveName("L2ManagerWindow")   // 位置はアプリ（bundle id）ごとに覚える
         window.makeKeyAndOrderFront(nil)
+        if let path = Bundle.main.path(forResource: "icon", ofType: "png"), let image = NSImage(contentsOfFile: path) {
+            NSApp.applicationIconImage = image   // Dock のアイコン（アプリのアイコンの控えが古いときも、これで出る）
+        }
         NSApp.activate(ignoringOtherApps: true)
         web.load(URLRequest(url: url))
     }
@@ -73,7 +76,7 @@ app.setActivationPolicy(.regular)
 let mainMenu = NSMenu()
 let appItem = NSMenuItem()
 let appMenu = NSMenu()
-appMenu.addItem(NSMenuItem(title: "ローカルLLM管理ウィンドウを終了", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+appMenu.addItem(NSMenuItem(title: "Quit LocalLLMManager", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
 appItem.submenu = appMenu
 mainMenu.addItem(appItem)
 let editItem = NSMenuItem()

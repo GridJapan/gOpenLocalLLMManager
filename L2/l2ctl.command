@@ -27,7 +27,7 @@ try:
     page = opener.open(base + "/", timeout=5).read().decode()
     token = re.search(r'name="l2-token" content="([^"]+)"', page).group(1)
 except Exception:
-    print("✖ 管理ウィンドウが開いていません。先に「zsh ローカルLLM管理ウィンドウ.command」を実行してください")
+    print("✖ 管理ウィンドウが開いていません。先に「zsh LocalLLMManager.command」を実行してください")
     sys.exit(1)
 
 def call(path, post=False, body=None):

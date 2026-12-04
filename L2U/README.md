@@ -51,7 +51,7 @@ L2 と同じ手順です。コマンドを **`L2U` フォルダで**実行しま
 4. 管理ウィンドウを開く
 
    ```bash
-   zsh ローカルLLM管理ウィンドウ.command
+   zsh LocalLLMManager.command
    ```
 
    確かめ方: 窓の題が「ローカルLLM管理ウィンドウ L2U（Qwen4 Uncensored）」で、モデルの名前の横に赤い「Uncensored」の印が出ている

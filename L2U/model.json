@@ -21,5 +21,7 @@
     }
   ],
   "badge": "Uncensored",
-  "title": "ローカルLLM管理ウィンドウ L2U（Qwen4 Uncensored）"
+  "title": "ローカルLLM管理ウィンドウ L2U（Qwen4 Uncensored）",
+  "appName": "LocalLLMManager-L2U",
+  "bundleId": "jp.gridjapan.l2umanager"
 }
