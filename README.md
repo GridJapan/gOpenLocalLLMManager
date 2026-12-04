@@ -9,6 +9,10 @@ Mac でローカル LLM を動かすための「ローカルLLM管理ウィン�
 
 ## 最初に、どちらを入れるかを決める
 
+<img src="L2/docs/icons.png" width="256" alt="アイコン。左が L2（茶色の猫）、右が L2U（黒っぽい猫・赤い目）">
+
+アイコンは、左が L2、右が L2U です。入れたほうのアイコンが、アプリ（`LocalLLMManager-L2`／`LocalLLMManager-L2U`）と Dock に出ます。
+
 入れられるのは、**L2 か L2U のどちらか 1 つ**です。入れるときに決め、あとから変えるには入れ直します。
 
 | | [L2](L2/README.md) | [L2U](L2U/README.md) |
