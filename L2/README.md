@@ -24,9 +24,21 @@ OpenCode（左）から 10 個の質問を続けて送ったところです（�
 
 Python は、Mac に入っている `python3`（3.9 以上）をそのまま使います。ほかに入れる Python の部品はありません。
 
-## 入れ方
+## 入れ方（AI に頼む）
 
-ターミナルで、上から順に実行します。
+Claude Code・Codex・OpenCode などの AI が使えるなら、次のように頼むだけで、下の手順を AI が 1 段ずつ実行して確かめます（AI 向けの手順は、リポジトリの [AGENTS.md](../AGENTS.md) にあります）。
+
+```text
+https://github.com/GridJapan/gOpenLocalLLMManager を clone して、AGENTS.md のとおりに L2 を入れて。Qwen4 が動くところまで確かめて
+```
+
+モデル（約 34.6GiB）を落とす前と、Homebrew で cmake を入れる前に、AI が「よいですか」と聞きます。
+
+## 入れ方（自分で）
+
+ターミナルを開きます（Finder の「アプリケーション」→「ユーティリティ」→「ターミナル」）。下のコマンドを、上から順に 1 行ずつ貼り付けて、return キーを押します。前のコマンドが終わってから、次を実行します。
+
+かかる時間の目安: 準備（手順 2）が 1〜5 分、モデルのダウンロード（手順 3）は回線しだいで 30 分〜数時間、最初の起動が 1 分ほどです。
 
 1. リポジトリを手元に置く
 
@@ -64,6 +76,16 @@ Python は、Mac に入っている `python3`（3.9 以上）をそのまま使�
 
 5. 窓の「起動」を押す。確かめ方: 丸が青（読み込み中）から緑になり、「読み込み済み（すぐ答えます）」・メモリ 約 28GB と出る（最初は、モデルをディスクから読むので 1 分ほどかかることがあります）
 
+   ターミナルから押すこともできます（管理ウィンドウを開いたまま、別のターミナルで。メニューの「シェル」→「新規ウインドウ」で開き、`cd gOpenLocalLLMManager/L2` で同じフォルダに移ります）
+
+   ```bash
+   zsh l2ctl.command start
+   ```
+
+   ```bash
+   zsh l2ctl.command wait
+   ```
+
 6. 文字と画像の依頼を 1 つずつ送って確かめる（別のターミナルで）
 
    ```bash
@@ -84,7 +106,19 @@ Python は、Mac に入っている `python3`（3.9 以上）をそのまま使�
 
 使わないまま 5 分たつと、モデルは自分で寝て、メモリを 1GB 未満まで空けます（丸が橙）。依頼が来ると自分で起きます（約 2 秒）。寝ると、それまで読んだ会話の記憶（キャッシュ）は消えるので、起きたあとの最初の依頼は、会話を読み直すぶん遅くなります。
 
+### まず 1 つ聞いてみる（アプリなしで）
+
+ターミナルから、そのまま質問を送れます。
+
+```bash
+curl -s http://127.0.0.1:8240/v1/chat/completions -H 'Content-Type: application/json' -d '{"model":"qwen4","max_tokens":300,"messages":[{"role":"user","content":"日本でいちばん高い山は？"}]}'
+```
+
+答えは、返ってきた JSON の `content` に入っています（考えた内容は `reasoning_content`）。OpenAI 互換の API につなげるアプリなら、同じ接続先とモデル名で使えます。
+
 ### OpenCode から使う
+
+[OpenCode](https://opencode.ai) は、AI にファイルの読み書きやコマンドの実行をさせられるアプリです（デスクトップ版とコマンド版があります）。入れ方は OpenCode のサイトを見てください。
 
 [opencode/opencode.example.jsonc](opencode/opencode.example.jsonc) の `"l2qwen4"` を、`~/.config/opencode/opencode.jsonc` の `"provider"` に入れます。OpenCode を開き直すと、モデルの一覧に「Qwen4-35B-A3B UD-Q4_K_XL」が出ます。
 
@@ -116,6 +150,7 @@ OpenCode など ───────────▶ llama-server（:8240。Qwen
 | `download-model.command` | モデルを落とし、SHA-256 を確かめる（`--check` で確かめるだけ） |
 | `ローカルLLM管理ウィンドウ.command` | 管理サーバーと窓を開く |
 | `verify.command` | 文字と画像の依頼を送って確かめる |
+| `l2ctl.command` | 管理ウィンドウのボタン（起動・停止・再起動・終了）を、ターミナルや AI から押す。`status` で状態を見る |
 | `manager/` | 管理サーバー・画面・専用の窓 |
 | `opencode/` | OpenCode の設定の例 |
 | `tests/` | 管理サーバーの試験（モデル無しで動く。`python3 -m unittest discover -s tests`） |
@@ -131,6 +166,9 @@ OpenCode など ───────────▶ llama-server（:8240。Qwen
 | 丸が赤・下に「llama-server が止まりました」 | 下に出るログの終わりを読む。メモリが足りないときは、ほかのアプリを閉じるか、設定でコンテキストを小さくする |
 | 黄色い枠が出る | 枠に書いてあるコマンド（`zsh setup.command`・`zsh download-model.command`）を実行する |
 | `SHA-256 が違います` | そのファイルは使わない。消して、`download-model.command` で落とし直す |
+| `.command` をダブルクリックすると「開発元を確認できない」と出る | ターミナルで `zsh ファイル名.command` と実行する（ZIP で落としたときに出ます。`git clone` なら出ません） |
+| `xcode-select: error` や「git がありません」 | ターミナルで `xcode-select --install` を実行し、出てきた窓で「インストール」を押す。終わってから、もう一度 `zsh setup.command` |
+| ダウンロードが遅い・止まる | 止めてよい（control キーを押しながら C）。同じコマンドで続きから再開します |
 | 窓が開かず、ブラウザーで開く | そのまま使えます。止めるときは、画面の「終了」を押す |
 | brew の llama.cpp で動かしたい | 動きません。Qwen4 は、2026-12-03 に公式の llama.cpp に入った対応（[#33626](https://github.com/ggml-org/llama.cpp/pull/33626)）が要ります。`setup.command` は、確かめた版（59b716523）を作ります |
 

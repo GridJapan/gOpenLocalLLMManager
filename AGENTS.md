@@ -1,10 +1,37 @@
 # このリポジトリで作業する AI へ
 
-利用者に「入れて」「セットアップして」と頼まれたら、[L2/README.md](L2/README.md) の「入れ方」を、上から 1 段ずつ実行し、各段の「確かめ方」を確かめてから次へ進む。説明は日本語で行う。
+利用者に「入れて」「セットアップして」「Qwen4 を動かして」と頼まれたら、下の手順を上から 1 段ずつ実行し、各段の「確かめ方」が通ってから次へ進む。利用者への説明は日本語で行う。人向けの説明は [L2/README.md](L2/README.md)。
 
-- 最初に Mac かどうかを確かめる（`uname -s` が `Darwin`、`uname -m` が `arm64`）。違えば、動かないことを伝えて止める
-- `setup.command` と `download-model.command` は、AI が実行するときは `--yes` を付ける。**ただし、モデル（約 34.6GiB）を落とす前と、Homebrew で cmake を入れる前に、利用者に聞く**
-- 管理ウィンドウの「起動」は、利用者に押してもらう。AI が代わりに行うときは、管理サーバーの API（画面を開いた `http://127.0.0.1:49300/` に埋めてあるトークンを `X-L2-Token` に付けて `POST /api/start`）を使う
+## 手順（L2: Qwen4-35B-A3B 専用の管理ウィンドウ）
+
+コマンドは、どれも `L2/` フォルダで実行する。
+
+| 段 | 実行すること | 確かめ方（こうなれば次へ） |
+|---|---|---|
+| 0 | `uname -s` と `uname -m` | `Darwin` と `arm64`。違えば「Apple シリコンの Mac でしか動かない」と伝えて止める |
+| 1 | `zsh setup.command --yes`（1〜5 分。llama.cpp を `L2/_work/llama.cpp` に作る） | 最後に「準備ができました」。途中に `✔ llama-server: version: … commit 59b716523` |
+| 2 | `zsh download-model.command --check`（置いてあるかを見る） | 3 つとも `✔` なら段 4 へ。`✖ ありません` なら段 3 |
+| 3 | **利用者に聞く**（「Hugging Face から約 34.6GiB を落とします。よいですか」）。よければ `zsh download-model.command --yes`（長い。裏で実行し、終わりを待つ） | 3 つのファイルに `✔`、最後に「モデルを置けました」 |
+| 4 | 管理ウィンドウを開く: `nohup zsh ローカルLLM管理ウィンドウ.command >/dev/null 2>&1 &`（窓が開いている間、このコマンドは終わらない。裏で実行する） | `zsh l2ctl.command status` が `stopped … 準備 OK`（か `loading`・`loaded`） |
+| 5 | `zsh l2ctl.command start`、続けて `zsh l2ctl.command wait`（最初は 1 分ほど） | `✔ 読み込み済み（メモリ 約 28GB）` |
+| 6 | `zsh verify.command` | 「文字: 「2」」「画像: 「赤」」「✔ 文字も画像も答えました」 |
+| 7 | 利用者に伝える: API 接続先 `http://127.0.0.1:8240/v1`・モデル名 `qwen4`。OpenCode を使うなら `L2/opencode/opencode.example.jsonc` の `"l2qwen4"` を `~/.config/opencode/opencode.jsonc` の `"provider"` に足す（もう設定がある人のファイルは、上書きせず、足すだけにする） | 利用者が OpenCode を開き直し、モデルの一覧に「Qwen4-35B-A3B UD-Q4_K_XL」が出る |
+
+## 決まり
+
+- **聞いてから行うこと**: モデル（約 34.6GiB）を落とす・Homebrew で cmake を入れる（`setup.command --yes` は cmake が無いと聞かずに `brew install cmake` を行うので、先に `command -v cmake` を見て、無ければ利用者に聞く）・利用者の OpenCode の設定ファイルを書き換える
+- **止まったとき**
+  - `setup.command` が「コマンドライン・デベロッパツールがありません」→ 利用者に、ターミナルで `xcode-select --install` を実行してもらう（窓が出るので、AI には押せない）
+  - `l2ctl.command start` が「ポート 8240 は別のプロセスが使っています」→ `lsof -nP -iTCP:8240 -sTCP:LISTEN` で何が使っているかを利用者に見せる。勝手に止めない。空いているポートに変えるなら、`L2/_work/settings.json` の `apiPort` を書き換えて（無ければ `{"apiPort": 8260}` で作る）、管理ウィンドウを開き直す
+  - 状態が `stopped` に戻り、`l2ctl.command status` にログの終わりが出る → その文を利用者に見せる。メモリ不足（`out of memory`・`Insufficient Memory`）なら、ほかのアプリを閉じてもらう
+  - `SHA-256 が違います` → そのファイルは使わない。利用者に伝え、消して落とし直すかを聞く
+- メモリが 48GB より少ない Mac では、動かない見込みであることを最初に伝える（`sysctl -n hw.memsize`）。確かめてあるのは 96GB の Mac だけ
 - API キー（`L2/_work/run/api-key`）を、チャット・Git・ログに書かない
 - `L2/_work/` は、その Mac で作るもの。Git に入れない
-- 直したら `python3 -m unittest discover -s tests`（`L2/` で）を通す
+- 管理ウィンドウの窓を閉じる・`zsh l2ctl.command quit` で、モデルも止まる。利用者が使っている最中に止めない
+- コードを直したら、`L2/` で `python3 -m unittest discover -s tests` を通す
+
+## 片付け方を頼まれたら
+
+1. `zsh l2ctl.command quit`
+2. 利用者に聞いてから、リポジトリのフォルダと、モデル `~/models/Qwen4-35B-A3B-UD-Q4_K_XL/`（約 34.6GiB）を消す

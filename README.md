@@ -6,6 +6,18 @@ Mac でローカル LLM を動かすための「ローカルLLM管理ウィン�
 |---|---|
 | [L2](L2/README.md) | Qwen4-35B-A3B 専用の管理ウィンドウ。モデルを落とす方法・入れ方・OpenCode からの使い方まで |
 
+## いちばん短い入れ方
+
+AI（Claude Code・Codex・OpenCode など）に、こう頼みます。
+
+```text
+https://github.com/GridJapan/gOpenLocalLLMManager を clone して、AGENTS.md のとおりに L2 を入れて。Qwen4 が動くところまで確かめて
+```
+
+自分で入れるときは、[L2 の README](L2/README.md) の「入れ方（自分で）」を、上から順に実行します（コマンドは 5 つ）。
+
+## 仕組み
+
 管理ウィンドウは、モデルの起動・停止と、状態を見ることだけを行います。チャットのアプリ（OpenCode など）とは分けてあり、依頼の通り道にも入りません。
 
 - Mac（Apple シリコン）専用です
