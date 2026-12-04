@@ -1,7 +1,7 @@
 {
   "id": "qwen4",
   "name": "Qwen4-35B-A3B UD-Q4_K_XL",
-  "title": "ローカルLLM管理ウィンドウ L2",
+  "title": "ローカルLLM管理ウィンドウ L2（Qwen4）",
   "bundleId": "jp.gridjapan.l2manager",
   "folder": "Qwen4-35B-A3B-UD-Q4_K_XL",
   "apiPort": 8240,

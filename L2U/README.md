@@ -1,6 +1,8 @@
 # L2U：Qwen4 Uncensored 版
 
-[L2](../L2/README.md) と同じローカルLLM管理ウィンドウで、Qwen4-35B-A3B の Uncensored 版（拒否する振る舞いを減らした版）を動かすためのフォルダです。管理ウィンドウは 1 つで、窓の中の「動かすモデル」で L2（Qwen4）か L2U（Uncensored 版）のどちらかを選びます。**同時に動くのは 1 つだけ**です（選び直すと、前のモデルを止めてから、選んだほうを起動します）。
+[L2](../L2/README.md) と同じローカルLLM管理ウィンドウの、Qwen4-35B-A3B Uncensored 版（拒否する振る舞いを減らした版）です。
+
+**入れられるのは L2 か L2U のどちらか 1 つ**で、入れるときに決めます（[比べる表](../README.md#最初にどちらを入れるかを決める)）。このフォルダの `setup.command` を実行すると、この Mac は「L2U を入れた」ことになり、管理ウィンドウは Uncensored 版だけを動かします（窓に赤い「Uncensored」の印が出ます）。L2 を入れてある Mac では、先に入れ直しの準備（`zsh uninstall.command`）が要ります。
 
 <img src="docs/manager-window-l2u.png" width="380" alt="管理ウィンドウで Uncensored 版を選んだところ">
 
@@ -18,9 +20,9 @@
 
 ## 入れ方
 
-L2 と同じ手順です。コマンドを **`L2U` フォルダで**実行します（中身は L2 のスクリプトで、落とすモデルだけが違います）。L2 をもう入れてあるなら、手順 2 はすぐ終わります。
+L2 と同じ手順です。コマンドを **`L2U` フォルダで**実行します（中身は L2 のスクリプトで、落とすモデルだけが違います）。
 
-1. リポジトリを手元に置く（L2 で済んでいれば飛ばす）
+1. リポジトリを手元に置く
 
    ```bash
    git clone https://github.com/GridJapan/gOpenLocalLLMManager.git
@@ -30,11 +32,13 @@ L2 と同じ手順です。コマンドを **`L2U` フォルダで**実行しま
    cd gOpenLocalLLMManager/L2U
    ```
 
-2. 準備する（llama.cpp を `L2/_work/` に作る。L2 と共用）
+2. 準備する（Mac を確かめ、llama.cpp を作り、「L2U を入れる」と記録する。1〜5 分）
 
    ```bash
    zsh setup.command
    ```
+
+   確かめ方: `✔ この Mac に入れるモデル: Qwen4-35B-A3B Uncensored Q4_K_M（L2U）` と出て、最後に「準備ができました」。「もう L2 を入れてあります」と出たら、`zsh uninstall.command` を実行してから、もう一度
 
 3. モデルを落とす（2 つ・約 34.4GiB。Uncensored 版の本体 33.6GiB ＋ 画像用 0.84GiB）
 
@@ -44,13 +48,13 @@ L2 と同じ手順です。コマンドを **`L2U` フォルダで**実行しま
 
    確かめ方: 2 つのファイルに `✔` が付き、「モデルを置けました」と出る
 
-4. 管理ウィンドウを開く（`L2U` から開くと、Uncensored 版が選ばれた状態で開きます）
+4. 管理ウィンドウを開く
 
    ```bash
    zsh ローカルLLM管理ウィンドウ.command
    ```
 
-   確かめ方: 窓の「動かすモデル」で「Qwen4-35B-A3B Uncensored Q4_K_M」が選ばれ、赤い「Uncensored」の印が出ている
+   確かめ方: 窓の題が「ローカルLLM管理ウィンドウ L2U（Qwen4 Uncensored）」で、モデルの名前の横に赤い「Uncensored」の印が出ている
 
 5. 窓の「起動」を押す（ターミナルからなら `zsh l2ctl.command start` と `zsh l2ctl.command wait`）。確かめ方: 「読み込み済み（すぐ答えます）」・メモリ 約 25GB
 
@@ -69,7 +73,7 @@ L2 と同じ手順です。コマンドを **`L2U` フォルダで**実行しま
 | API 接続先 | `http://127.0.0.1:8250/v1`（L2 の Qwen4 は `:8240`。別のポートです） |
 | モデル名 | `qwen4unc` |
 | OpenCode | [opencode/opencode.example.jsonc](opencode/opencode.example.jsonc) の `"l2uqwen4"` を `~/.config/opencode/opencode.jsonc` の `"provider"` に足す |
-| L2 に戻す | 窓の「動かすモデル」で「Qwen4-35B-A3B UD-Q4_K_XL」を押す（`L2` フォルダで `zsh l2ctl.command start` でも同じ） |
+| L2（ふつうの版）に入れ替える | `zsh uninstall.command` のあとで、`L2` フォルダで `zsh setup.command` から |
 
 設定（⚙）・寝る／起きる・別の PC から使う方法・うまくいかないときは、[L2 の README](../L2/README.md) と同じです。
 

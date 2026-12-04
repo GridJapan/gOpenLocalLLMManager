@@ -3,6 +3,7 @@
 #   zsh verify.command
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 L2="${0:A:h}"; BASE="${L2_HOME:-$L2}"; WORK="${L2_WORK:-$L2/_work}"   # BASE は、どのモデルか（L2 か L2U）。_work は L2/_work に 1 つ
+zsh "$L2/manager/guard.zsh" "$BASE" "$WORK" check || exit 1   # 入れてあるのが、このフォルダのモデルかを確かめる（L2 と L2U は、どちらか 1 つ）
 exec python3 - "$WORK" "$BASE/model.json" <<'PY'
 import base64, json, os, struct, sys, time, zlib
 from pathlib import Path

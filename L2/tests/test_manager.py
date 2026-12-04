@@ -93,34 +93,40 @@ class ManagerTest(unittest.TestCase):
         self.assertFalse(self.m.port_in_use(self.api_port))
         self.assertFalse(self.m.load_settings()["standby"])
 
-    def test_only_one_model_runs_at_a_time(self):
-        self.assertEqual(self.m.load_settings()["selected"], self.first)
+    def test_runs_only_the_installed_model(self):
+        # 入れたのが 2 つ目（L2U）なら、動かすのはそれだけ。設定で 1 つ目に変えようとしても変わらない
+        self.m.LOCKED = self.second
+        settings = self.m.validate_settings({"selected": self.first, "apiPort": self.api_port, "uiPort": self.ui_port})
+        self.assertEqual(settings["selected"], self.second)
+        self.m.save_settings(settings)
+        self.assertTrue(self.m.start_server()["ok"])
+        data = self.wait_state("loaded")
+        self.assertEqual(data["runningId"], self.second)
+        status = self.m.status()
+        self.assertEqual(status["modelId"], self.second)
+        self.assertEqual(status["badge"], self.m.MODELS[self.second].get("badge", ""))
+        self.assertNotIn("models", status)   # 窓の中で選ぶ欄は無い
+
+    def test_reinstalling_the_other_model_never_leaves_two_running(self):
         self.assertTrue(self.m.start_server()["ok"])
         first = self.wait_state("loaded")
         self.assertEqual(first["runningId"], self.first)
-        first_port = self.m.load_settings()["apiPort"]
-        # 動いている間に選び直すと、前のモデルを止めてから、選んだほうを起動する
-        other_port = free_port()
-        settings = self.m.load_settings()
-        settings["apiPorts"][self.second] = other_port
-        self.m.save_settings(settings)
-        result = self.m.select_model(self.second)
-        self.assertTrue(result["ok"], result)
+        # 入れ直して、もう片方になった（前のモデルが動いたまま残っていた場合）
+        self.m.LOCKED = self.second
+        self.m.save_settings(self.m.validate_settings({"apiPort": free_port(), "uiPort": self.ui_port}))
+        self.assertTrue(self.m.start_server()["ok"])
         second = self.wait_state("loaded")
         self.assertEqual(second["runningId"], self.second)
-        self.assertNotEqual(second["pid"], first["pid"])
         self.assertFalse(self.m.is_our_server(first["pid"]))
-        self.assertFalse(self.m.port_in_use(first_port))
-        self.assertEqual(self.m.load_settings()["apiPort"], other_port)
-        status = self.m.status()
-        self.assertEqual([m["selected"] for m in status["models"]].count(True), 1)
-        self.assertEqual(status["badge"], self.m.MODELS[self.second].get("badge", ""))
-        self.assertFalse(self.m.select_model("no-such-model")["ok"])
+        self.assertFalse(self.m.port_in_use(self.api_port))
 
-    def test_select_while_stopped_does_not_start(self):
-        self.assertTrue(self.m.select_model(self.second)["ok"])
-        self.assertEqual(self.m.load_settings()["selected"], self.second)
-        self.assertEqual(self.m.probe()["state"], "stopped")
+    def test_installed_id_reads_the_record(self):
+        self.assertEqual(self.m.installed_id(), self.first)   # 記録が無ければ L2
+        self.work.mkdir(parents=True, exist_ok=True)
+        self.m.INSTALLED_FILE.write_text('{"id": "%s"}' % self.second)
+        self.assertEqual(self.m.installed_id(), self.second)
+        self.m.INSTALLED_FILE.write_text('{"id": "no-such-model"}')
+        self.assertEqual(self.m.installed_id(), self.first)
 
     def test_port_taken_by_another_process_is_not_touched(self):
         with socket.socket() as other:

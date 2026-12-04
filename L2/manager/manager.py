@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ローカルLLM管理ウィンドウ L2 の管理サーバー。動かせるモデルは model.json で決まる（L2 は Qwen4-35B-A3B、L2U はその Uncensored 版）。
-一度に動かすモデルは 1 つだけ。
+入れられるのは、どちらか 1 つ（setup.command を実行したほう）。入れ直さない限り、もう片方は動かさない。
 
 することは 3 つだけ: llama-server を起動する・止める・状態を見る。
 依頼（チャット）の通り道には入らない。OpenCode などは llama-server（既定 :8240）に直接つなぐ。
@@ -52,6 +52,19 @@ def discover_models() -> dict:
 
 MODELS = discover_models()
 DEFAULT_ID = next(iter(MODELS))   # L2 のモデル
+INSTALLED_FILE = WORK / "installed.json"   # setup.command が書く。入れたのが L2 か L2U か
+
+
+def installed_id() -> str:
+    """この Mac に入れたモデル（L2 か L2U のどちらか 1 つ）。入れ直さない限り変わらない。"""
+    try:
+        value = json.loads(INSTALLED_FILE.read_text(encoding="utf-8")).get("id", "")
+    except (OSError, ValueError, AttributeError):
+        value = ""
+    return value if value in MODELS else DEFAULT_ID
+
+
+LOCKED = installed_id()   # 管理ウィンドウが動かすモデルは、これ 1 つ
 
 
 def main_file(model: dict) -> str:
@@ -90,11 +103,9 @@ def _port(value: object, label: str) -> int:
 
 def validate_settings(data: dict) -> dict:
     """設定を確かめて、足りないものを既定値で埋める。おかしな値は ValueError。
-    selected は選んであるモデル。API のポートはモデルごと（apiPorts）で、apiPort は「選んであるモデルのポート」。"""
+    selected は入れたモデル（変えられない）。API のポートはモデルごと（apiPorts）で、apiPort は「入れたモデルのポート」。"""
     out = dict(DEFAULTS)
-    selected = data.get("selected", DEFAULT_ID)
-    if selected not in MODELS:
-        raise ValueError("selected は " + "・".join(MODELS) + " のどれかにしてください")
+    selected = LOCKED   # 動かすモデルは、入れたもの 1 つ。設定では変えられない
     out["selected"] = selected
     ports = {}
     raw = data.get("apiPorts", {})
@@ -189,9 +200,16 @@ def setup_check(model: dict | None = None) -> dict:
     }
 
 
+_total_memory = 0.0
+
+
 def total_memory_gb() -> float:
+    global _total_memory
+    if _total_memory:
+        return _total_memory   # 変わらない値なので、1 回だけ調べる
     try:
-        return int(subprocess.run(["/usr/sbin/sysctl", "-n", "hw.memsize"], capture_output=True, text=True, timeout=3).stdout) / 1024 ** 3
+        _total_memory = int(subprocess.run(["/usr/sbin/sysctl", "-n", "hw.memsize"], capture_output=True, text=True, timeout=3).stdout) / 1024 ** 3
+        return _total_memory
     except (OSError, ValueError, subprocess.SubprocessError):
         return 0.0
 
@@ -295,7 +313,7 @@ def start_server() -> dict:
             _state["expected"] = True
             return {"ok": True, "message": "すでに起動しています"}
         if pid:
-            stop_server(remember=False)   # 別のモデルが動いていたら止める。同時に 2 つは動かさない
+            stop_server(remember=False)   # 入れ直す前のモデルが残っていたら止める。同時に 2 つは動かさない
         check = setup_check(model)
         if not check["llamaServer"]:
             return {"ok": False, "message": "llama-server がありません。L2 フォルダで setup.command を実行してください"}
@@ -434,10 +452,13 @@ def probe() -> dict:
     if code != 200:
         result["state"] = "loading"
         return result
+    result["tokInPerSec"], result["tokOutPerSec"], result["busy"] = token_rates(port)
+    if result["busy"]:
+        result["state"] = "loaded"   # 答えている最中は寝ていない。余計な問い合わせ（/props）をしない
+        return result
     code, props = server_get("/props", port)
     sleeping = code == 200 and re.search(r'"is_sleeping"\s*:\s*true', props) is not None
     result["state"] = "sleeping" if sleeping else "loaded"
-    result["tokInPerSec"], result["tokOutPerSec"], result["busy"] = token_rates(port)
     return result
 
 
@@ -463,10 +484,8 @@ def status() -> dict:
     settings = load_settings()
     model = MODELS[settings["selected"]]
     data = dict(_snapshot) if _snapshot else {"state": "stopped"}
-    models = [{"id": m["id"], "name": m["name"], "badge": m.get("badge", ""), "dir": m["_dir"], "selected": m["id"] == model["id"],
-               "ready": setup_check(m)["ready"]} for m in MODELS.values()]
     data.update({
-        "model": model["name"], "modelId": model["id"], "badge": model.get("badge", ""), "dir": model["_dir"], "models": models,
+        "model": model["name"], "modelId": model["id"], "title": model.get("title", ""), "badge": model.get("badge", ""), "dir": model["_dir"],
         "settings": settings, "contexts": CONTEXTS,
         "setup": setup_check(model), "lastError": _state["lastError"], "totalMemoryGB": round(total_memory_gb(), 1),
     })
@@ -502,28 +521,6 @@ def apply_settings(body: dict) -> dict:
             result = start_server()
             return {"ok": result["ok"], "message": "設定を変えて起動し直しました" if result["ok"] else result["message"]}
         return {"ok": True, "message": "設定を保存しました"}
-
-
-def select_model(model_id: object) -> dict:
-    """動かすモデルを選び直す。動いていたら、止めてから、選んだほうを起動する（同時に 2 つは動かさない）。"""
-    with _lock:
-        if model_id not in MODELS:
-            return {"ok": False, "message": "そのモデルはありません（" + "・".join(MODELS) + "）"}
-        settings = load_settings()
-        name = MODELS[model_id]["name"]
-        if settings["selected"] == model_id:
-            return {"ok": True, "message": name + " を選んであります"}
-        running = bool(server_pid())
-        if running:
-            stop_server(remember=False)
-        settings.pop("apiPort", None)   # 前のモデルのポートを持ち越さない
-        settings["selected"] = model_id
-        save_settings(validate_settings(settings))
-        _state["lastError"] = ""
-        if running:
-            result = start_server()
-            return {"ok": result["ok"], "message": name + " に切り替えました。モデルを読み込んでいます" if result["ok"] else result["message"]}
-        return {"ok": True, "message": name + " を選びました"}
 
 
 # ---------- HTTP ----------
@@ -585,7 +582,6 @@ class Handler(BaseHTTPRequestHandler):
             "/api/stop": stop_server,
             "/api/restart": lambda: (stop_server(remember=False), start_server())[1],
             "/api/settings": lambda: apply_settings(body),
-            "/api/select": lambda: select_model(body.get("id")),
         }
         if path in actions:
             result = actions[path]()
@@ -615,12 +611,7 @@ def main() -> None:
     global _httpd
     WORK.mkdir(parents=True, exist_ok=True)
     settings = load_settings()
-    wanted = os.environ.get("L2_SELECT", "")   # 開いたフォルダ（L2 か L2U）のモデルを、起動の前に選んでおく
-    if wanted in MODELS and wanted != settings["selected"] and not server_pid():
-        settings.pop("apiPort", None)
-        settings["selected"] = wanted
-        settings = validate_settings(settings)
-        save_settings(settings)
+
     try:
         _httpd = ThreadingHTTPServer(("127.0.0.1", settings["uiPort"]), Handler)
     except OSError as error:

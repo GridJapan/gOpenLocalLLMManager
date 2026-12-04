@@ -7,6 +7,8 @@
 set -u
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 L2="${0:A:h}"; BASE="${L2_HOME:-$L2}"
+WORK="${L2_WORK:-$L2/_work}"
+zsh "$L2/manager/guard.zsh" "$BASE" "$WORK" check || exit 1   # 入れてあるのが、このフォルダのモデルかを確かめる（L2 と L2U は、どちらか 1 つ）
 NAME=$(python3 "$L2/manager/modelinfo.py" "$BASE" name)
 SOURCE=$(python3 "$L2/manager/modelinfo.py" "$BASE" source)
 DIR="${L2_MODEL_DIR:-$HOME/models/$(python3 "$L2/manager/modelinfo.py" "$BASE" folder)}"

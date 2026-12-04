@@ -20,5 +20,6 @@
       "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf"
     }
   ],
-  "badge": "Uncensored"
+  "badge": "Uncensored",
+  "title": "ローカルLLM管理ウィンドウ L2U（Qwen4 Uncensored）"
 }

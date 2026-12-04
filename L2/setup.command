@@ -26,6 +26,9 @@ fi
 
 xcode-select -p >/dev/null 2>&1 || fail "コマンドライン・デベロッパツールがありません。ターミナルで「xcode-select --install」を実行し、入れ終えてからもう一度実行してください"
 echo "✔ コマンドライン・デベロッパツール（$(xcode-select -p)）"
+# 入れられるのは L2 か L2U のどちらか 1 つ。ここで「このフォルダのモデルを入れる」と記録する（もう片方を入れてあれば、ここで止まる）
+zsh "$L2/manager/guard.zsh" "$BASE" "$WORK" claim || exit 1
+echo "✔ この Mac に入れるモデル: $NAME（${BASE:t}）"
 command -v git >/dev/null || fail "git がありません"
 if ! command -v cmake >/dev/null; then
   if command -v brew >/dev/null; then

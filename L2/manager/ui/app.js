@@ -18,6 +18,7 @@
       options.body = JSON.stringify(body);
     }
     const response = await fetch(path, options);
+    if (response.status === 403) { location.reload(); throw new Error("reload"); }   // 管理サーバーが起動し直された（合言葉が変わった）。画面を読み直す
     return response.json();
   }
 
@@ -48,34 +49,11 @@
     $("setup-card").hidden = setup.ready;
   }
 
-  // 動かすモデルを選ぶ欄。動いている間に選び直すと、止めてから選んだほうを起動する（同時に 2 つは動かさない）
-  function renderModels(data) {
-    const list = $("model-list");
-    const key = JSON.stringify([data.models, busy]);
-    if (list.dataset.key === key) return;
-    list.dataset.key = key;
-    list.textContent = "";
-    data.models.forEach((model) => {
-      const row = document.createElement("button");
-      row.type = "button";
-      row.className = "model-row" + (model.selected ? " selected" : "");
-      row.setAttribute("role", "radio");
-      row.setAttribute("aria-checked", String(model.selected));
-      row.disabled = busy;
-      const dot = document.createElement("span"); dot.className = "dot";
-      const name = document.createElement("span"); name.className = "name"; name.textContent = model.name;
-      row.append(dot, name);
-      if (model.badge) { const badge = document.createElement("span"); badge.className = "badge"; badge.textContent = model.badge; row.append(badge); }
-      if (!model.ready) { const note = document.createElement("span"); note.className = "note"; note.textContent = "まだ入っていません"; row.append(note); }
-      row.onclick = () => { if (!model.selected) act("/api/select", { id: model.id }); };
-      list.append(row);
-    });
-  }
-
   function render(data) {
     last = data;
     const state = data.lastError && data.state === "stopped" ? "error" : data.state;
     $("model-title").textContent = data.model;
+    document.title = data.title || document.title;
     $("model-badge").textContent = data.badge || "";
     $("model-badge").hidden = !data.badge;
     $("mark").className = "mark " + state;
@@ -84,7 +62,6 @@
     $("memory").textContent = data.state === "stopped" ? "-- GB" : (data.memoryGB || 0).toFixed(1) + " GB";
     $("tokens").textContent = `${Math.round(data.tokInPerSec || 0)} / ${Math.round(data.tokOutPerSec || 0)}`;
     renderSetup(data.setup, data.dir);
-    renderModels(data);
     const running = data.state !== "stopped";
     $("start").disabled = busy || running || !data.setup.ready;
     $("stop").disabled = busy || !running;
