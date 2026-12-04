@@ -1,0 +1,28 @@
+{
+  // OpenCode から L2 の Qwen4 につなぐ設定の例。
+  // ~/.config/opencode/opencode.jsonc に書く（もう設定があるなら、"provider" の中に "l2qwen4" を足す）。
+  // 同じ Mac の中からつなぐときは API キーが要らない（"apiKey" は空でない文字なら何でもよい）。
+  // 別の PC からつなぐときは、baseURL を管理ウィンドウの「LAN からの接続先」に、apiKey を「接続情報をコピー」に入るキーにする。
+  "$schema": "https://opencode.ai/config.json",
+  "model": "l2qwen4/qwen4",
+  "provider": {
+    "l2qwen4": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Qwen4 (L2)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8240/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "qwen4": {
+          "name": "Qwen4-35B-A3B UD-Q4_K_XL",
+          "tools": true,
+          "attachment": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          // 管理ウィンドウの設定の「コンテキスト」と同じ値にする
+          "limit": { "context": 262144, "output": 16384 }
+        }
+      }
+    }
+  }
+}

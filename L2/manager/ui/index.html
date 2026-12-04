@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="l2-token" content="__L2_TOKEN__">
+  <title>ローカルLLM管理ウィンドウ L2（Qwen4）</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <span id="mark" class="mark stopped">●</span>
+      <div class="title"><h1>Qwen4-35B-A3B UD-Q4_K_XL</h1><p id="state-text">状態を確認しています</p></div>
+      <label id="top-toggle" class="top-toggle" hidden>常に前面<input id="always-on-top" type="checkbox"></label>
+      <button id="open-settings" class="icon-button" aria-label="設定" title="設定">⚙</button>
+    </header>
+
+    <section id="setup-card" class="card setup" hidden>
+      <h2>まだ準備が終わっていません</h2>
+      <ul id="setup-list"></ul>
+    </section>
+
+    <section class="card">
+      <div class="metrics">
+        <span class="metric"><span>CPU</span><strong id="cpu">--%</strong></span>
+        <span class="metric"><span>メモリ</span><strong id="memory">-- GB</strong></span>
+        <span class="metric"><span>読む / 書く（毎秒）</span><strong id="tokens">0 / 0</strong></span>
+      </div>
+      <canvas id="graph" aria-label="CPU・メモリ・トークン/秒のグラフ（1 秒ごと・直近 2 分）"></canvas>
+      <div class="legend">
+        <span><i class="k-cpu"></i>CPU</span><span><i class="k-ram"></i>メモリ</span>
+        <span><i class="k-in"></i>読む</span><span><i class="k-out"></i>書く</span>
+      </div>
+    </section>
+
+    <section class="card connect">
+      <label>API 接続先<input id="base-url" type="text" readonly></label>
+      <label>モデル名<input id="model-id" type="text" readonly value="qwen4"></label>
+      <label id="lan-row" hidden>LAN からの接続先<input id="lan-url" type="text" readonly></label>
+      <div class="row"><button id="copy" class="secondary">接続情報をコピー</button><span id="copy-status" role="status"></span></div>
+    </section>
+
+    <div class="actions">
+      <button id="start">起動</button>
+      <button id="stop" class="secondary">停止</button>
+      <button id="restart" class="secondary">再起動</button>
+      <button id="quit" class="danger" title="モデルを止めて、管理ウィンドウを終了します">終了</button>
+    </div>
+    <footer id="message">起動すると、モデルを読み込んで待ちます。使わなければ自分で寝てメモリを空け、依頼が来ると自分で起きます。</footer>
+  </main>
+
+  <div id="settings" class="scrim" hidden>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <h2 id="settings-title">設定</h2>
+      <label>コンテキスト（一度に読める長さ）<select id="context"></select></label>
+      <label>使わないとき、寝るまでの分（0 は寝ない）<input id="idle" type="number" min="0" max="1440"></label>
+      <label>API のポート<input id="port" type="number" min="1024" max="65535"></label>
+      <label class="check">同じネットワークの別の PC から使う（API キー必須）<input id="lan" type="checkbox"></label>
+      <p class="note">変えると、モデルを起動し直します。別の PC から使うときのキーは「接続情報をコピー」に入ります。</p>
+      <div class="row end"><button id="cancel" class="secondary">戻る</button><button id="apply">適用</button></div>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
