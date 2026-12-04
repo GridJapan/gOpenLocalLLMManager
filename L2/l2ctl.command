@@ -5,6 +5,7 @@
 #   zsh l2ctl.command stop      … 「停止」を押す
 #   zsh l2ctl.command restart   … 「再起動」を押す
 #   zsh l2ctl.command wait      … 使える状態（loaded か sleeping）になるまで待つ（最大 5 分）
+#   zsh l2ctl.command context 1048576 … コンテキストの長さを変える（32768・65536・131072・262144・524288・1048576。モデルを起動し直す）
 #   zsh l2ctl.command lan-on    … 同じネットワークの別の PC から使えるようにする（API キー必須。モデルを起動し直す）
 #   zsh l2ctl.command lan-off   … この Mac の中からだけ使える形に戻す
 #   zsh l2ctl.command connection            … 接続先・モデル名を出す（API キーは、置いてあるファイルの場所だけ）
@@ -40,7 +41,7 @@ def call(path, post=False, body=None):
 
 def show():
     data = call("/api/status")
-    line = f"{data['state']}  {data['model']}  メモリ {data.get('memoryGB', 0):.1f}GB  準備 {'OK' if data['setup']['ready'] else '未完了'}"
+    line = f"{data['state']}  {data['model']}  メモリ {data.get('memoryGB', 0):.1f}GB  コンテキスト {data['settings']['context']:,}  準備 {'OK' if data['setup']['ready'] else '未完了'}"
     if data.get("lastError"):
         line += "\n" + data["lastError"]
     print(line)
@@ -48,6 +49,16 @@ def show():
 
 if action == "status":
     show()
+elif action == "context":
+    choices = call("/api/status")["contexts"]
+    if not sys.argv[5].isdigit() or int(sys.argv[5]) not in choices:
+        print("使い方: zsh l2ctl.command context <長さ>   選べる長さ: " + "・".join(str(c) for c in choices))
+        sys.exit(2)
+    result = call("/api/settings", post=True, body={"context": int(sys.argv[5])})
+    print(("✔ " if result.get("ok") else "✖ ") + result.get("message", ""))
+    if result.get("ok"):
+        print(f"  コンテキスト: {int(sys.argv[5]):,}。OpenCode の設定の limit.context も同じ値にしてください")
+    sys.exit(0 if result.get("ok") else 1)
 elif action in ("lan-on", "lan-off"):
     result = call("/api/settings", post=True, body={"allowLan": action == "lan-on"})
     print(("✔ " if result.get("ok") else "✖ ") + result.get("message", ""))
@@ -87,6 +98,6 @@ elif action == "wait":
     print("✖ 5 分待っても読み込みが終わりません")
     sys.exit(1)
 else:
-    print("使い方: zsh l2ctl.command status|start|stop|restart|wait|lan-on|lan-off|connection|quit")
+    print("使い方: zsh l2ctl.command status|start|stop|restart|wait|context <長さ>|lan-on|lan-off|connection|quit")
     sys.exit(2)
 PY

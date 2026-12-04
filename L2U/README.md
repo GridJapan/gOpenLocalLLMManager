@@ -8,7 +8,7 @@
 
 - 確かめた PC: MacBook Pro M2 Max・メモリ 96GB・macOS 27.2（2026-12-04）。ほかの Mac では確かめていません
 - 速さ（上の Mac）: 書く 約 59〜62 トークン/秒、読む 約 715 トークン/秒
-- メモリ: コンテキスト 256K で 約 25GB
+- メモリ: コンテキスト 256K（既定）で 約 25GB。1M にすると 約 35GB
 
 ## 使う前に読んでください
 
@@ -73,6 +73,7 @@ L2 と同じ手順です。コマンドを **`L2U` フォルダで**実行しま
 | API 接続先 | `http://127.0.0.1:8250/v1`（L2 の Qwen4 は `:8240`。別のポートです） |
 | モデル名 | `qwen4unc` |
 | OpenCode | [opencode/opencode.example.jsonc](opencode/opencode.example.jsonc) の `"l2uqwen4"` を `~/.config/opencode/opencode.jsonc` の `"provider"` に足す |
+| コンテキストを変える（既定は 256K） | [L2 の README の「コンテキストの長さを変える（1M にする）」](../L2/README.md#コンテキストの長さを変える1m-にする)と同じ手順を、`L2U` フォルダで（`zsh l2ctl.command context 1048576`）。L2U は 1M で 約 35GB（256K より 約 10GB 多い）。短い依頼の速さは変わりませんでした。長い文書を読ませる試しはしていません |
 | 別の PC の OpenCode から使う | [L2 の README の「同じネットワークの別の PC から使う」](../L2/README.md#同じネットワークの別の-pc-から使う)と同じ手順を、`L2U` フォルダで。ポートは `8250`、設定例は [opencode/opencode.remote.example.jsonc](opencode/opencode.remote.example.jsonc) |
 | OpenCode で遅くしない設定 | [../L2/opencode/README.md](../L2/opencode/README.md)（L2 と同じ。接続先だけ `:8250`） |
 | L2（ふつうの版）に入れ替える | `zsh uninstall.command` のあとで、`L2` フォルダで `zsh setup.command` から |
