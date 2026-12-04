@@ -4,7 +4,7 @@ Mac で Qwen4-35B-A3B（unsloth の UD-Q4_K_XL。画像も読める）を動か�
 
 <img src="docs/manager-window.png" width="380" alt="管理ウィンドウ">
 
-OpenCode（左）から 10 個の質問を続けて送ったところです（右が管理ウィンドウ）。答えは 1 つ 0.4〜1.4 秒で返りました。動画は [docs/demo-opencode-10qa.mp4](docs/demo-opencode-10qa.mp4)（62 秒・等速）。
+OpenCode（左）から 10 個の質問を続けて送ったところです（右が管理ウィンドウ）。答えは 1 つ 0.4〜1.4 秒で返りました（最後の俳句だけ 約 3.4 秒）。動画は [docs/demo-opencode-10qa.mp4](docs/demo-opencode-10qa.mp4)（62 秒・等速）。
 
 ![OpenCode と管理ウィンドウ](docs/demo-opencode.png)
 
