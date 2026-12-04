@@ -8,6 +8,7 @@
   const MAX = 120;
   let last = null;
   let busy = false;
+  let misses = 0;
 
   async function api(path, body) {
     const options = { headers: { "X-L2-Token": token } };
@@ -97,9 +98,12 @@
   async function poll() {
     try {
       render(await api("/api/status"));
+      misses = 0;
     } catch (_error) {
       $("mark").className = "mark error";
       $("state-text").textContent = "管理サーバーにつながりません";
+      // 管理サーバーが終わったら（l2ctl.command quit など）、専用の窓も閉じる
+      if (native && ++misses >= 3) native.postMessage({ action: "quit" });
     }
   }
 
