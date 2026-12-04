@@ -1,0 +1,28 @@
+{
+  // OpenCode から L2U の Qwen4 Uncensored につなぐ設定の例。
+  // ~/.config/opencode/opencode.jsonc に書く（もう設定があるなら、"provider" の中に "l2uqwen4" を足す）。
+  // 同じ Mac の中からつなぐときは API キーが要らない（"apiKey" は空でない文字なら何でもよい）。
+  // 別の PC からつなぐときは、baseURL を管理ウィンドウの「LAN からの接続先」に、apiKey を「接続情報をコピー」に入るキーにする。
+  "$schema": "https://opencode.ai/config.json",
+  "model": "l2uqwen4/qwen4unc",
+  "provider": {
+    "l2uqwen4": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Qwen4 Uncensored (L2U)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8250/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "qwen4unc": {
+          "name": "Qwen4-35B-A3B Uncensored Q4_K_M",
+          "tools": true,
+          "attachment": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          // 管理ウィンドウの設定の「コンテキスト」と同じ値にする
+          "limit": { "context": 262144, "output": 16384 }
+        }
+      }
+    }
+  }
+}

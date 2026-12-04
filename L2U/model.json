@@ -1,0 +1,24 @@
+{
+  "id": "qwen4unc",
+  "name": "Qwen4-35B-A3B Uncensored Q4_K_M",
+  "folder": "Qwen4-35B-A3B-Uncensored-kitani-Q4_K_M",
+  "apiPort": 8250,
+  "source": "Hugging Face の kitaniai/Qwen4-35B-A3B-Uncensored-GGUF（画像用の mmproj は unsloth/Qwen4-35B-A3B-GGUF）",
+  "files": [
+    {
+      "role": "model",
+      "name": "Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf",
+      "bytes": 36078191808,
+      "sha256": "0cc53fa2c69aee9fbcc70d182060684374156da5d91274f915ddb0189ecb2ded",
+      "url": "https://huggingface.co/kitaniai/Qwen4-35B-A3B-Uncensored-GGUF/resolve/main/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf"
+    },
+    {
+      "role": "mmproj",
+      "name": "mmproj-F16.gguf",
+      "bytes": 899283200,
+      "sha256": "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6",
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf"
+    }
+  ],
+  "badge": "Uncensored"
+}

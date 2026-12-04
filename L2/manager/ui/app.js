@@ -28,7 +28,7 @@
 
   function gib(bytes) { return (bytes / 1073741824).toFixed(1) + "GiB"; }
 
-  function renderSetup(setup) {
+  function renderSetup(setup, dir) {
     const list = $("setup-list");
     list.textContent = "";
     const add = (text, command) => {
@@ -39,24 +39,52 @@
       li.append(code);
       list.append(li);
     };
-    if (!setup.llamaServer) add("llama-server（モデルを動かすプログラム）がありません。ターミナルで実行:", "zsh setup.command");
+    if (!setup.llamaServer) add("llama-server（モデルを動かすプログラム）がありません。L2 フォルダのターミナルで実行:", "zsh setup.command");
     const missing = setup.files.filter((f) => !f.sizeOk);
     if (missing.length) {
       const detail = missing.map((f) => `${f.name}（${f.present ? gib(f.actualBytes) + " / " : ""}${gib(f.expectedBytes)}）`).join("、");
-      add(`モデルのファイルが足りません: ${detail}。置き場所は ${setup.modelDir}。ターミナルで実行:`, "zsh download-model.command");
+      add(`モデルのファイルが足りません: ${detail}。置き場所は ${setup.modelDir}。${dir} フォルダのターミナルで実行:`, "zsh download-model.command");
     }
     $("setup-card").hidden = setup.ready;
+  }
+
+  // 動かすモデルを選ぶ欄。動いている間に選び直すと、止めてから選んだほうを起動する（同時に 2 つは動かさない）
+  function renderModels(data) {
+    const list = $("model-list");
+    const key = JSON.stringify([data.models, busy]);
+    if (list.dataset.key === key) return;
+    list.dataset.key = key;
+    list.textContent = "";
+    data.models.forEach((model) => {
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "model-row" + (model.selected ? " selected" : "");
+      row.setAttribute("role", "radio");
+      row.setAttribute("aria-checked", String(model.selected));
+      row.disabled = busy;
+      const dot = document.createElement("span"); dot.className = "dot";
+      const name = document.createElement("span"); name.className = "name"; name.textContent = model.name;
+      row.append(dot, name);
+      if (model.badge) { const badge = document.createElement("span"); badge.className = "badge"; badge.textContent = model.badge; row.append(badge); }
+      if (!model.ready) { const note = document.createElement("span"); note.className = "note"; note.textContent = "まだ入っていません"; row.append(note); }
+      row.onclick = () => { if (!model.selected) act("/api/select", { id: model.id }); };
+      list.append(row);
+    });
   }
 
   function render(data) {
     last = data;
     const state = data.lastError && data.state === "stopped" ? "error" : data.state;
+    $("model-title").textContent = data.model;
+    $("model-badge").textContent = data.badge || "";
+    $("model-badge").hidden = !data.badge;
     $("mark").className = "mark " + state;
     $("state-text").textContent = data.busy ? "答えています…" : (STATE[data.state] || data.state);
     $("cpu").textContent = data.state === "stopped" ? "--%" : Math.round(data.cpu || 0) + "%";
     $("memory").textContent = data.state === "stopped" ? "-- GB" : (data.memoryGB || 0).toFixed(1) + " GB";
     $("tokens").textContent = `${Math.round(data.tokInPerSec || 0)} / ${Math.round(data.tokOutPerSec || 0)}`;
-    renderSetup(data.setup);
+    renderSetup(data.setup, data.dir);
+    renderModels(data);
     const running = data.state !== "stopped";
     $("start").disabled = busy || running || !data.setup.ready;
     $("stop").disabled = busy || !running;

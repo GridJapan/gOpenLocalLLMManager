@@ -4,17 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="l2-token" content="__L2_TOKEN__">
-  <title>ローカルLLM管理ウィンドウ L2（Qwen4）</title>
+  <title>ローカルLLM管理ウィンドウ</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <main>
     <header>
       <span id="mark" class="mark stopped">●</span>
-      <div class="title"><h1>Qwen4-35B-A3B UD-Q4_K_XL</h1><p id="state-text">状態を確認しています</p></div>
+      <div class="title"><h1><span id="model-title">…</span><span id="model-badge" class="badge" hidden></span></h1><p id="state-text">状態を確認しています</p></div>
       <label id="top-toggle" class="top-toggle" hidden>常に前面<input id="always-on-top" type="checkbox"></label>
       <button id="open-settings" class="icon-button" aria-label="設定" title="設定">⚙</button>
     </header>
+
+    <section class="picker" aria-label="動かすモデル">
+      <span class="picker-label">動かすモデル（どちらか 1 つ）</span>
+      <div id="model-list" class="model-list" role="radiogroup"></div>
+    </section>
 
     <section id="setup-card" class="card setup" hidden>
       <h2>まだ準備が終わっていません</h2>

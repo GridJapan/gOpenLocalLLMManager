@@ -17,6 +17,14 @@
 | 6 | `zsh verify.command` | 「文字: 「2」」「画像: 「赤」」「✔ 文字も画像も答えました」 |
 | 7 | 利用者に伝える: API 接続先 `http://127.0.0.1:8240/v1`・モデル名 `qwen4`。OpenCode を使うなら `L2/opencode/opencode.example.jsonc` の `"l2qwen4"` を `~/.config/opencode/opencode.jsonc` の `"provider"` に足す（もう設定がある人のファイルは、上書きせず、足すだけにする） | 利用者が OpenCode を開き直し、モデルの一覧に「Qwen4-35B-A3B UD-Q4_K_XL」が出る |
 
+## L2U（Uncensored 版）を頼まれたら
+
+利用者が「Uncensored 版も」「L2U を入れて」と言ったときだけ入れる（頼まれていないのに入れない）。入れる前に、[L2U/README.md](L2U/README.md) の「使う前に読んでください」を利用者に伝える（第三者の配布であること・確かめたことと確かめていないこと・使い方の責任）。
+
+- 手順は上の表と同じで、**コマンドを `L2U/` フォルダで実行する**（段 1 は L2 と共用なので、済んでいればすぐ終わる）。段 3 で落とすのは 2 つ・約 34.4GiB。段 5 の確かめ方は「メモリ 約 25GB」。接続先は `http://127.0.0.1:8250/v1`・モデル名 `qwen4unc`・OpenCode は `L2U/opencode/opencode.example.jsonc` の `"l2uqwen4"`
+- 管理ウィンドウは 1 つで、L2 と L2U は同時に動かない。`L2U/` で `zsh l2ctl.command start` を実行すると、L2 のモデルが動いていても止めてから切り替わる（`L2/` で実行すれば戻る）。利用者が片方を使っている最中に、もう片方へ切り替えない
+- どちらが選ばれているかは `zsh l2ctl.command status`（モデルの名前が出る）
+
 ## 決まり
 
 - **聞いてから行うこと**: モデル（約 34.6GiB）を落とす・Homebrew で cmake を入れる（`setup.command --yes` は cmake が無いと聞かずに `brew install cmake` を行うので、先に `command -v cmake` を見て、無ければ利用者に聞く）・利用者の OpenCode の設定ファイルを書き換える

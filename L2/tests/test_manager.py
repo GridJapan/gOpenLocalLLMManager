@@ -41,10 +41,12 @@ class ManagerTest(unittest.TestCase):
         self.work, self.models = root / "work", root / "models"
         self.models.mkdir()
         self.m = load_manager(self.work, self.models)
-        # 小さいファイルを「モデル」にする（大きさだけ合わせる）
-        self.m.MODEL_FILES = [(name, 16) for name, _ in self.m.MODEL_FILES]
-        for name, size in self.m.MODEL_FILES:
-            (self.models / name).write_bytes(b"0" * size)
+        # 小さいファイルを「モデル」にする（大きさだけ合わせる）。L2 と L2U の両方を置く
+        for model in self.m.MODELS.values():
+            for item in model["files"]:
+                item["bytes"] = 16
+                (self.models / item["name"]).write_bytes(b"0" * 16)
+        self.first, self.second = list(self.m.MODELS)[:2]
         # 偽の llama-server（名前に llama-server を含む実行ファイル）
         fake = root / "llama-server"
         fake.write_text(f"#!/bin/sh\nexec {sys.executable} {HERE / 'fake-llama-server.py'} \"$@\"\n")
@@ -75,7 +77,7 @@ class ManagerTest(unittest.TestCase):
 
     def test_setup_check_reports_missing_file(self):
         self.assertTrue(self.m.setup_check()["ready"])
-        (self.models / self.m.MODEL_FILES[1][0]).unlink()
+        (self.models / self.m.MODELS[self.first]["files"][0]["name"]).unlink()
         check = self.m.setup_check()
         self.assertFalse(check["ready"])
         self.assertFalse(self.m.start_server()["ok"])
@@ -90,6 +92,35 @@ class ManagerTest(unittest.TestCase):
         self.assertEqual(self.m.probe()["state"], "stopped")
         self.assertFalse(self.m.port_in_use(self.api_port))
         self.assertFalse(self.m.load_settings()["standby"])
+
+    def test_only_one_model_runs_at_a_time(self):
+        self.assertEqual(self.m.load_settings()["selected"], self.first)
+        self.assertTrue(self.m.start_server()["ok"])
+        first = self.wait_state("loaded")
+        self.assertEqual(first["runningId"], self.first)
+        first_port = self.m.load_settings()["apiPort"]
+        # 動いている間に選び直すと、前のモデルを止めてから、選んだほうを起動する
+        other_port = free_port()
+        settings = self.m.load_settings()
+        settings["apiPorts"][self.second] = other_port
+        self.m.save_settings(settings)
+        result = self.m.select_model(self.second)
+        self.assertTrue(result["ok"], result)
+        second = self.wait_state("loaded")
+        self.assertEqual(second["runningId"], self.second)
+        self.assertNotEqual(second["pid"], first["pid"])
+        self.assertFalse(self.m.is_our_server(first["pid"]))
+        self.assertFalse(self.m.port_in_use(first_port))
+        self.assertEqual(self.m.load_settings()["apiPort"], other_port)
+        status = self.m.status()
+        self.assertEqual([m["selected"] for m in status["models"]].count(True), 1)
+        self.assertEqual(status["badge"], self.m.MODELS[self.second].get("badge", ""))
+        self.assertFalse(self.m.select_model("no-such-model")["ok"])
+
+    def test_select_while_stopped_does_not_start(self):
+        self.assertTrue(self.m.select_model(self.second)["ok"])
+        self.assertEqual(self.m.load_settings()["selected"], self.second)
+        self.assertEqual(self.m.probe()["state"], "stopped")
 
     def test_port_taken_by_another_process_is_not_touched(self):
         with socket.socket() as other:

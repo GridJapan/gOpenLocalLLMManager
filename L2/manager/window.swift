@@ -7,20 +7,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     private var window: NSWindow!
     private var web: WKWebView!
     private let url: URL
+    private let title: String
 
-    init(url: URL) { self.url = url }
+    init(url: URL, title: String) { self.url = url; self.title = title }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let config = WKWebViewConfiguration()
         config.userContentController.add(self, name: "l2")
         web = WKWebView(frame: .zero, configuration: config)
-        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 500, height: 640),
+        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 500, height: 720),
                           styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-        window.title = "ローカルLLM管理ウィンドウ L2（Qwen4）"
-        window.minSize = NSSize(width: 360, height: 420)
+        window.title = title
+        window.minSize = NSSize(width: 360, height: 480)
         window.contentView = web
         window.center()
-        window.setFrameAutosaveName("L2ManagerWindow")
+        window.setFrameAutosaveName("L2ManagerWindow")   // 位置はアプリ（bundle id）ごとに覚える
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         web.load(URLRequest(url: url))
@@ -49,12 +50,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
 
 guard CommandLine.arguments.count > 1, let url = URL(string: CommandLine.arguments[1]),
       url.host == "127.0.0.1" else {
-    FileHandle.standardError.write("使い方: l2-window http://127.0.0.1:<ポート>/\n".data(using: .utf8)!)
+    FileHandle.standardError.write("使い方: l2-window http://127.0.0.1:<ポート>/ [窓の題]\n".data(using: .utf8)!)
     exit(2)
 }
 
 let app = NSApplication.shared
-let delegate = AppDelegate(url: url)
+let delegate = AppDelegate(url: url, title: CommandLine.arguments.count > 2 ? CommandLine.arguments[2] : "ローカルLLM管理ウィンドウ")
 app.delegate = delegate
 app.setActivationPolicy(.regular)
 

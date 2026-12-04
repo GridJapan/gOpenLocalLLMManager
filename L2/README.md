@@ -1,6 +1,6 @@
 # L2：Qwen4 専用のローカルLLM管理ウィンドウ
 
-Mac で Qwen4-35B-A3B（unsloth の UD-Q4_K_XL。画像も読める）を動かすための、小さな管理ウィンドウです。モデルの起動・停止と、状態（メモリ・CPU・読む速さ・書く速さ）を見ることだけを行います。チャットの画面は付いていません。OpenCode など、OpenAI 互換 API につなげるアプリから使います。
+Mac で Qwen4-35B-A3B（unsloth の UD-Q4_K_XL。画像も読める）を動かすための、小さな管理ウィンドウです。Uncensored 版も使うときは、同じ窓で選べます（[L2U](../L2U/README.md)。同時に動くのは 1 つだけ）。モデルの起動・停止と、状態（メモリ・CPU・読む速さ・書く速さ）を見ることだけを行います。チャットの画面は付いていません。OpenCode など、OpenAI 互換 API につなげるアプリから使います。
 
 <img src="docs/manager-window.png" width="380" alt="管理ウィンドウ">
 
@@ -98,6 +98,7 @@ https://github.com/GridJapan/gOpenLocalLLMManager を clone して、AGENTS.md �
 
 | すること | 方法 |
 |---|---|
+| モデルを選ぶ | 「動かすモデル」で押す。L2U（Uncensored 版）は、[L2U](../L2U/README.md) の手順でモデルを置くと選べます。動いている間に選び直すと、前のモデルを止めてから切り替えます（同時に動くのは 1 つ） |
 | 動かす | 「起動」。モデルを読み込んで待ちます |
 | 止める | 「停止」。メモリを返します |
 | 終える | 窓を閉じるか「終了」。モデルも止まります。次に開くと、前に起動していたなら自動で起動します |
@@ -151,10 +152,11 @@ OpenCode など ───────────▶ llama-server（:8240。Qwen
 | `ローカルLLM管理ウィンドウ.command` | 管理サーバーと窓を開く |
 | `verify.command` | 文字と画像の依頼を送って確かめる |
 | `l2ctl.command` | 管理ウィンドウのボタン（起動・停止・再起動・終了）を、ターミナルや AI から押す。`status` で状態を見る |
+| `model.json` | 動かすモデルの定義（名前・ファイルの URL・大きさ・SHA-256・ポート）。L2U は `../L2U/model.json` |
 | `manager/` | 管理サーバー・画面・専用の窓 |
 | `opencode/` | OpenCode の設定の例 |
 | `tests/` | 管理サーバーの試験（モデル無しで動く。`python3 -m unittest discover -s tests`） |
-| `_work/` | この Mac で作るもの（llama.cpp・設定・ログ・API キー）。Git には入りません |
+| `_work/` | この Mac で作るもの（llama.cpp・設定・ログ・API キー）。L2U と共用。Git には入りません |
 
 モデルは `~/models/Qwen4-35B-A3B-UD-Q4_K_XL/` に置きます。別の場所に置くときは、環境変数 `L2_MODEL_DIR` にその場所を入れて、`download-model.command` と `ローカルLLM管理ウィンドウ.command` を実行します。
 

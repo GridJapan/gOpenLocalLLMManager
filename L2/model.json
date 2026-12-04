@@ -1,0 +1,33 @@
+{
+  "id": "qwen4",
+  "name": "Qwen4-35B-A3B UD-Q4_K_XL",
+  "title": "ローカルLLM管理ウィンドウ L2",
+  "bundleId": "jp.gridjapan.l2manager",
+  "folder": "Qwen4-35B-A3B-UD-Q4_K_XL",
+  "apiPort": 8240,
+  "uiPort": 49300,
+  "source": "Hugging Face の unsloth/Qwen4-35B-A3B-GGUF",
+  "files": [
+    {
+      "role": "model",
+      "name": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+      "bytes": 24719106144,
+      "sha256": "c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8",
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf"
+    },
+    {
+      "role": "part",
+      "name": "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+      "bytes": 11520258240,
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf"
+    },
+    {
+      "role": "mmproj",
+      "name": "mmproj-F16.gguf",
+      "bytes": 899283200,
+      "sha256": "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6",
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf"
+    }
+  ]
+}
