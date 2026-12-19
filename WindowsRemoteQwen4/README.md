@@ -13,7 +13,7 @@
 
 1. **作者の PC は、外からの接続を受けません。** ルーターのポートを開けず、固定の IP アドレスも要りません。PC から AWS へ「依頼が来ていないか」を取りに行く、外向きの HTTPS だけで動きます
 2. **別の PC には、追加の道具が要りません。** AWS の受付（Lambda 関数 URL）が OpenAI 互換 API の形で答えるので、OpenCode の設定で `baseURL` と `apiKey` を書くだけです。`stream:true`（文字が少しずつ出る形）も画像の入力も、そのまま使えます
-3. **使えるのは、作者が手で承認したキーだけです。** 検閲を外したモデル（abliterated）なので、使う人を絞っています
+3. **使えるのは、承認したキーだけです。** 2026-12-19 から、既定では申請から 3 秒で自動で承認します（管理ウィンドウのチェックボックスで、手で承認する形に戻せます）。検閲を外したモデル（abliterated）なので、だれがいつ使ったかを管理ウィンドウの「アクセス記録」で見られるようにしました
 
 ## 登場するもの
 
@@ -69,6 +69,25 @@
 4. 作者が、管理ウィンドウで申請を見て、確認コードが同じかを確かめてから「承認」を押します。管理ウィンドウがキーを作り、台帳には SHA-256 だけを置きます
 5. 使いたい人が `POST /v1/keys/status` を送ると、キーを **1 度だけ** 受け取れます。渡したキーは申請の表から消えるので、キーそのものはどこにも残りません
 6. キーには期限があります（既定 90 日）。作者が「失効」を押すと、すぐ使えなくなります（Lambda が毎回台帳を引くため）
+
+### 自動承認（2026-12-19 から既定で ON）
+
+![遠隔 API の行（自動承認のチェックボックス）](images/remote-row-auto-approve.png)
+
+管理ウィンドウの「遠隔 API」の行に、チェックボックス「自動承認（3 秒）」を付けました。ON の間は、PC の常駐が 1 秒ごとに承認待ちの申請を見て、申請から 3 秒たったものを承認します（有効 90 日）。上の 3・4（確認コードを伝えて、作者が押す）が要らなくなり、申請してから数秒でキーを受け取れます（本物の AWS で 5.9 秒）。チェックを外すと、上の手で承認する流れに戻ります。
+
+自動承認では、申請した人ならだれにでもキーが出ます。その代わりに、次の「アクセス記録」で、だれがいつ使ったかを見られるようにしました。困ったキーは「失効」で止めます。
+
+### アクセス記録（だれから・いつ）
+
+![アクセス記録](images/access-log.png)
+
+「遠隔 API」の行の「アクセス記録」を押すと、だれ（キーの名前・申請した人）から、いつ依頼が来たかを、新しい順に表で見られます（5 秒ごとに更新）。
+
+- 依頼: 結果（完了・失敗・途中で停止）・かかった秒・入力/出力のトークン数・画像の数
+- キーの承認: 自動か手動か・日数・申請元の IP・メール（図では IP を伏せています）
+
+PC の常駐が、処理したときに PC の中のファイルへ 1 行ずつ書きます。会話の中身とキーそのものは書きません。AWS 側の記録の表は、PC の役割からは書き込みしかできない（読めない）ので、PC で書くことにしました。
 
 ## 安全のためにしていること
 
@@ -139,7 +158,7 @@
 
 | 確かめたこと | 2 ビット版（2026-12-19・全体 28 秒） | 4 ビット版（2026-12-18・全体 56 秒） |
 |---|---|---|
-| キーの申請 → 承認 → 受け取り | 通った。2 回目はキーを渡さない | 同じ |
+| キーの申請 → 承認 → 受け取り | 通った。2 回目はキーを渡さない。自動承認では申請から 5.9 秒で受け取れた | 同じ |
 | `GET /v1/status`・`GET /v1/models` | 受付中・`qwen4` | 同じ |
 | 文字の質問（`stream:false`・カンボジアの首都） | 「プノンペン」・**2.1 秒** | 「プノンペン」・29.5 秒（モデルの読み込みを含む） |
 | 画像の質問（`stream:true`・緑の四角形） | 「緑色の四角形」・**4.6 秒**・最後に `[DONE]` | 「緑色の四角形」・5.9 秒 |
@@ -166,3 +185,5 @@
 | 1 回の依頼の流れ | `https://raw.githubusercontent.com/GridJapan/gOpenLocalLLMManager/main/WindowsRemoteQwen4/images/request-flow.png` | `…/images/request-flow.svg` |
 | API キーの申請と承認 | `https://raw.githubusercontent.com/GridJapan/gOpenLocalLLMManager/main/WindowsRemoteQwen4/images/key-approval.png` | `…/images/key-approval.svg` |
 | 管理ウィンドウ（2 ビット版） | `https://raw.githubusercontent.com/GridJapan/gOpenLocalLLMManager/main/WindowsRemoteQwen4/images/manager-window-2bit.png` | （PNG だけ） |
+| 遠隔 API の行（自動承認のチェックボックス） | `https://raw.githubusercontent.com/GridJapan/gOpenLocalLLMManager/main/WindowsRemoteQwen4/images/remote-row-auto-approve.png` | （PNG だけ） |
+| アクセス記録 | `https://raw.githubusercontent.com/GridJapan/gOpenLocalLLMManager/main/WindowsRemoteQwen4/images/access-log.png` | （PNG だけ） |
