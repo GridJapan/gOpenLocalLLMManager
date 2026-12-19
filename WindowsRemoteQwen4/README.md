@@ -98,6 +98,12 @@
 | 起動の引数 | `-ot per_layer_token_embd=CPU -ngl 99 -fit off --n-cpu-moe 12 -c 131072 -fa on -ctk q8_0 -ctv q8_0`（PLE の表と、専門家の 12 層を CPU の RAM に置き、残りを GPU に置く） |
 | 文脈 | 128K（131,072） |
 
+### 管理ウィンドウ
+
+![Qwen4 の管理ウィンドウ（2 ビット版）](images/manager-window-2bit.png)
+
+窓の題とモデルの名前に「2ビット版」と出ます。モデルが RAM 14.6GB・VRAM 11.6GB で読み込み済み、「遠隔 API（AWS 経由）」が ON で、別の PC からの依頼を処理している最中の画面です（2026-12-19）。
+
 ### 置き方の違いで、速さが大きく変わった（2026-12-19・この PC）
 
 | 形 | 生成 | 入力の読み込み | RAM の使用 |
@@ -127,20 +133,18 @@
 
 予算・人数・欠席・食事代の計算など、前の話を最後まで取り違えませんでした。
 
-## 本物の AWS で確かめたこと（2026-12-18）
+## 本物の AWS で確かめたこと
 
-この確かめは、2 ビット版に替える前の 4 ビット版（Q4_K_M）で行いました。AWS の仕組みは、モデルを替えても同じです。
+別の PC の役を、作者の PC から本物の関数 URL に向けて行いました。
 
-別の PC の役を、作者の PC から本物の関数 URL に向けて行いました（56 秒で全部通りました）。
-
-| 確かめたこと | 結果 |
-|---|---|
-| キーの申請 → 承認 → 受け取り | 申請は 202。承認のあと、キーを 1 度だけ受け取れた。2 回目は渡されない |
-| `GET /v1/status`・`GET /v1/models` | 受付中・`qwen4` |
-| 文字の質問（`stream:false`） | 「プノンペン」と正しく答えた（29.5 秒。考えてから答えるモデルなので、考える分を含む） |
-| 画像の質問（`stream:true`） | 緑の四角形を「緑色の四角形」と答え、最後に `[DONE]` が届いた（5.9 秒） |
-| OpenCode と同じ Vercel AI SDK でつなぐ | 4 つの確かめが全部通った（文字が少しずつ出る形・道具の呼び出し・まとめて受け取る形・途中でやめる） |
-| キーを失効させる | すぐ 401 になった |
+| 確かめたこと | 2 ビット版（2026-12-19・全体 28 秒） | 4 ビット版（2026-12-18・全体 56 秒） |
+|---|---|---|
+| キーの申請 → 承認 → 受け取り | 通った。2 回目はキーを渡さない | 同じ |
+| `GET /v1/status`・`GET /v1/models` | 受付中・`qwen4` | 同じ |
+| 文字の質問（`stream:false`・カンボジアの首都） | 「プノンペン」・**2.1 秒** | 「プノンペン」・29.5 秒（モデルの読み込みを含む） |
+| 画像の質問（`stream:true`・緑の四角形） | 「緑色の四角形」・**4.6 秒**・最後に `[DONE]` | 「緑色の四角形」・5.9 秒 |
+| OpenCode と同じ Vercel AI SDK でつなぐ（文字が少しずつ出る形・道具の呼び出し・まとめて受け取る形・途中でやめる） | 4 つとも通った | 同じ |
+| キーを失効させる | すぐ 401 | 同じ |
 
 ## 費用の見込み（東京・2026-11 時点の単価で概算）
 
@@ -161,3 +165,4 @@
 | 全体の図 | `https://raw.githubusercontent.com/GridJapan/gOpenLocalLLMManager/main/WindowsRemoteQwen4/images/architecture.png` | `…/images/architecture.svg` |
 | 1 回の依頼の流れ | `https://raw.githubusercontent.com/GridJapan/gOpenLocalLLMManager/main/WindowsRemoteQwen4/images/request-flow.png` | `…/images/request-flow.svg` |
 | API キーの申請と承認 | `https://raw.githubusercontent.com/GridJapan/gOpenLocalLLMManager/main/WindowsRemoteQwen4/images/key-approval.png` | `…/images/key-approval.svg` |
+| 管理ウィンドウ（2 ビット版） | `https://raw.githubusercontent.com/GridJapan/gOpenLocalLLMManager/main/WindowsRemoteQwen4/images/manager-window-2bit.png` | （PNG だけ） |
