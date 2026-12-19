@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 850" width="1400" height="850" font-family="'Yu Gothic UI','Meiryo','Hiragino Sans','Noto Sans JP',sans-serif">
+<defs><marker id="m334155" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><marker id="m15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="mc2410c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker><marker id="m7c3aed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<rect width="1400" height="850" fill="#fff"/>
+<text x="700.0" y="42" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">API キーの申請と承認（手で承認したものだけ）</text>
+<text x="700.0" y="70" text-anchor="middle" font-size="15" fill="#475569">確認コードで、申請した本人かを確かめてから承認する</text>
+<rect x="70" y="92" width="220" height="56" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="180" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">申請する人</text>
+<text x="180" y="137" text-anchor="middle" font-size="12" fill="#475569">別の PC</text>
+<line x1="180" y1="150" x2="180" y2="630" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="410" y="92" width="220" height="56" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="520" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Lambda 関数 URL</text>
+<text x="520" y="137" text-anchor="middle" font-size="12" fill="#475569">受付</text>
+<line x1="520" y1="150" x2="520" y2="630" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="750" y="92" width="220" height="56" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+<text x="860" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">DynamoDB</text>
+<text x="860" y="137" text-anchor="middle" font-size="12" fill="#475569">申請の表・キーの台帳</text>
+<line x1="860" y1="150" x2="860" y2="630" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="1090" y="92" width="220" height="56" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="1200" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">作者</text>
+<text x="1200" y="137" text-anchor="middle" font-size="12" fill="#475569">作者の PC の管理ウィンドウ</text>
+<line x1="1200" y1="150" x2="1200" y2="630" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="184" y1="190" x2="516" y2="190" stroke="#334155" stroke-width="2.2" marker-end="url(#m334155)"/>
+<circle cx="192" cy="176" r="0" />
+<text x="350.0" y="182" text-anchor="middle" font-size="13" fill="#334155"><tspan font-weight="700">1. </tspan>POST /v1/keys/request（名前・氏名・メール・用途。キーは要らない）</text>
+<line x1="524" y1="240" x2="856" y2="240" stroke="#c2410c" stroke-width="2.2" marker-end="url(#mc2410c)"/>
+<circle cx="532" cy="226" r="0" />
+<text x="690.0" y="232" text-anchor="middle" font-size="13" fill="#c2410c"><tspan font-weight="700">2. </tspan>申請を置く（24 時間で消える）</text>
+<line x1="516" y1="290" x2="184" y2="290" stroke="#334155" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#m334155)"/>
+<circle cx="192" cy="276" r="0" />
+<text x="350.0" y="282" text-anchor="middle" font-size="13" fill="#334155"><tspan font-weight="700">3. </tspan>申請の番号・確認コード（6 桁）・受け取り用の合言葉を返す</text>
+<line x1="184" y1="340" x2="1196" y2="340" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#m7c3aed)"/>
+<circle cx="192" cy="326" r="0" />
+<text x="690.0" y="332" text-anchor="middle" font-size="13" fill="#7c3aed"><tspan font-weight="700">4. </tspan>確認コードを、チャットなど別の道で作者に伝える</text>
+<line x1="1196" y1="390" x2="864" y2="390" stroke="#15803d" stroke-width="2.2" marker-end="url(#m15803d)"/>
+<circle cx="872" cy="376" r="0" />
+<text x="1030.0" y="382" text-anchor="middle" font-size="13" fill="#15803d"><tspan font-weight="700">5. </tspan>管理ウィンドウで申請を見る（確認コードが同じかを確かめる）</text>
+<line x1="1196" y1="440" x2="864" y2="440" stroke="#15803d" stroke-width="2.2" marker-end="url(#m15803d)"/>
+<circle cx="872" cy="426" r="0" />
+<text x="1030.0" y="432" text-anchor="middle" font-size="13" fill="#15803d"><tspan font-weight="700">6. </tspan>承認：キーを作り、台帳には SHA-256 だけを置く</text>
+<line x1="184" y1="490" x2="516" y2="490" stroke="#334155" stroke-width="2.2" marker-end="url(#m334155)"/>
+<circle cx="192" cy="476" r="0" />
+<text x="350.0" y="482" text-anchor="middle" font-size="13" fill="#334155"><tspan font-weight="700">7. </tspan>POST /v1/keys/status（申請の番号・合言葉）</text>
+<line x1="524" y1="540" x2="856" y2="540" stroke="#c2410c" stroke-width="2.2" marker-end="url(#mc2410c)"/>
+<circle cx="532" cy="526" r="0" />
+<text x="690.0" y="532" text-anchor="middle" font-size="13" fill="#c2410c"><tspan font-weight="700">8. </tspan>キーを 1 度だけ取り出し、申請の表から消す</text>
+<line x1="516" y1="590" x2="184" y2="590" stroke="#15803d" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#m15803d)"/>
+<circle cx="192" cy="576" r="0" />
+<text x="350.0" y="582" text-anchor="middle" font-size="13" fill="#15803d"><tspan font-weight="700">9. </tspan>キーを渡す（2 回目からは渡さない）</text>
+<rect x="40" y="660" width="1320" height="58" rx="10" fill="#f8fafc" stroke="#334155"/>
+<text x="60" y="684" font-size="15" font-weight="700" fill="#334155">キーは、どこにも残らない</text>
+<text x="60" y="706" font-size="13" fill="#334155">台帳にあるのは SHA-256 だけ。キーそのものは、受け取られるまでの最大 24 時間だけ申請の表にあり、渡したら消える</text>
+<rect x="40" y="730" width="1320" height="58" rx="10" fill="#fff7ed" stroke="#c2410c"/>
+<text x="60" y="754" font-size="15" font-weight="700" fill="#c2410c">手で承認したキーだけが使える</text>
+<text x="60" y="776" font-size="13" fill="#334155">検閲を外したモデルなので、使う人を絞る。有効期限つき（既定 90 日）。失効させると、すぐ使えなくなる（毎回台帳を引くため）</text>
+</svg>

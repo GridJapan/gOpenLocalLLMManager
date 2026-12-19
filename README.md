@@ -6,6 +6,7 @@ Mac でローカル LLM を動かすための「ローカルLLM管理ウィン�
 |---|---|
 | [L2](L2/README.md) | Qwen4-35B-A3B 専用の管理ウィンドウ。モデルを落とす方法・入れ方・OpenCode からの使い方まで |
 | [L2U](L2U/README.md) | 同じ管理ウィンドウの、Qwen4 Uncensored 版（第三者の配布。使う前の注意つき） |
+| [WindowsRemoteQwen4](WindowsRemoteQwen4/README.md) | 別の PC から AWS 経由で、Windows PC の Qwen4 を使う仕組みの説明と図（コードは入っていない） |
 
 ## 最初に、どちらを入れるかを決める
 

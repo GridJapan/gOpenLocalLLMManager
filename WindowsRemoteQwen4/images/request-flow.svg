@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1170" width="1400" height="1170" font-family="'Yu Gothic UI','Meiryo','Hiragino Sans','Noto Sans JP',sans-serif">
+<defs><marker id="m334155" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><marker id="m15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="mc2410c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker><marker id="m7c3aed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<rect width="1400" height="1170" fill="#fff"/>
+<text x="700.0" y="42" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">1 回の依頼の流れ（stream:true のとき）</text>
+<text x="700.0" y="70" text-anchor="middle" font-size="15" fill="#475569">別の PC の OpenCode には、ふつうの OpenAI 互換 API に見える。中では AWS の置き場を介して、作者の PC が取りに行って返している</text>
+<rect x="20" y="92" width="220" height="56" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="130" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">別の PC（OpenCode）</text>
+<text x="130" y="137" text-anchor="middle" font-size="12" fill="#475569">プノンペンなど</text>
+<line x1="130" y1="150" x2="130" y2="880" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="320" y="92" width="220" height="56" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="430" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Lambda 関数 URL</text>
+<text x="430" y="137" text-anchor="middle" font-size="12" fill="#475569">受付・応答ストリーミング</text>
+<line x1="430" y1="150" x2="430" y2="880" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="620" y="92" width="220" height="56" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+<text x="730" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">S3・SQS・DynamoDB</text>
+<text x="730" y="137" text-anchor="middle" font-size="12" fill="#475569">AWS の置き場</text>
+<line x1="730" y1="150" x2="730" y2="880" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="900" y="92" width="220" height="56" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="1010" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">遠隔 API の常駐</text>
+<text x="1010" y="137" text-anchor="middle" font-size="12" fill="#475569">作者の PC・管理ウィンドウの中</text>
+<line x1="1010" y1="150" x2="1010" y2="880" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="1170" y="92" width="220" height="56" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="1280" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">llama-server</text>
+<text x="1280" y="137" text-anchor="middle" font-size="12" fill="#475569">Qwen4・127.0.0.1:8340</text>
+<line x1="1280" y1="150" x2="1280" y2="880" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="134" y1="190" x2="426" y2="190" stroke="#334155" stroke-width="2.2" marker-end="url(#m334155)"/>
+<circle cx="142" cy="176" r="0" />
+<text x="280.0" y="182" text-anchor="middle" font-size="13" fill="#334155"><tspan font-weight="700">1. </tspan>POST /v1/chat/completions（キー付き・stream:true・画像も可）</text>
+<line x1="434" y1="240" x2="726" y2="240" stroke="#c2410c" stroke-width="2.2" marker-end="url(#mc2410c)"/>
+<circle cx="442" cy="226" r="0" />
+<text x="580.0" y="232" text-anchor="middle" font-size="13" fill="#c2410c"><tspan font-weight="700">2. </tspan>キーを台帳で確かめる・PC の稼働報告を見る</text>
+<line x1="434" y1="290" x2="726" y2="290" stroke="#c2410c" stroke-width="2.2" marker-end="url(#mc2410c)"/>
+<circle cx="442" cy="276" r="0" />
+<text x="580.0" y="282" text-anchor="middle" font-size="13" fill="#c2410c"><tspan font-weight="700">3. </tspan>本文を S3 へ・依頼を表に「待ち」・SQS に番号</text>
+<line x1="1006" y1="340" x2="734" y2="340" stroke="#334155" stroke-width="2.2" marker-end="url(#m334155)"/>
+<circle cx="742" cy="326" r="0" />
+<text x="870.0" y="332" text-anchor="middle" font-size="13" fill="#334155"><tspan font-weight="700">4. </tspan>SQS を取りに行く（外向き HTTPS）</text>
+<line x1="1006" y1="390" x2="734" y2="390" stroke="#334155" stroke-width="2.2" marker-end="url(#m334155)"/>
+<circle cx="742" cy="376" r="0" />
+<text x="870.0" y="382" text-anchor="middle" font-size="13" fill="#334155"><tspan font-weight="700">5. </tspan>依頼を「待ち→処理中」に条件つきで変える</text>
+<line x1="1006" y1="440" x2="734" y2="440" stroke="#334155" stroke-width="2.2" marker-end="url(#m334155)"/>
+<circle cx="742" cy="426" r="0" />
+<text x="870.0" y="432" text-anchor="middle" font-size="13" fill="#334155"><tspan font-weight="700">6. </tspan>S3 の本文を読んで、すぐ消す</text>
+<line x1="1014" y1="490" x2="1276" y2="490" stroke="#15803d" stroke-width="2.2" marker-end="url(#m15803d)"/>
+<circle cx="1022" cy="476" r="0" />
+<text x="1145.0" y="482" text-anchor="middle" font-size="13" fill="#15803d"><tspan font-weight="700">7. </tspan>モデルに流す（stream:true）</text>
+<line x1="1276" y1="540" x2="1014" y2="540" stroke="#15803d" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#m15803d)"/>
+<circle cx="1022" cy="526" r="0" />
+<text x="1145.0" y="532" text-anchor="middle" font-size="13" fill="#15803d"><tspan font-weight="700">8. </tspan>文字が少しずつ返る（SSE）</text>
+<line x1="1006" y1="590" x2="734" y2="590" stroke="#15803d" stroke-width="2.2" marker-end="url(#m15803d)"/>
+<circle cx="742" cy="576" r="0" />
+<text x="870.0" y="582" text-anchor="middle" font-size="13" fill="#15803d"><tspan font-weight="700">9. </tspan>0.25 秒ごとに「生成の続き」の表に書き足す</text>
+<line x1="726" y1="640" x2="434" y2="640" stroke="#15803d" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#m15803d)"/>
+<circle cx="442" cy="626" r="0" />
+<text x="580.0" y="632" text-anchor="middle" font-size="13" fill="#15803d"><tspan font-weight="700">10. </tspan>0.25 秒ごとに続きを読む（読んだら消す）</text>
+<line x1="426" y1="690" x2="134" y2="690" stroke="#15803d" stroke-width="2.2" marker-end="url(#m15803d)"/>
+<circle cx="142" cy="676" r="0" />
+<text x="280.0" y="682" text-anchor="middle" font-size="13" fill="#15803d"><tspan font-weight="700">11. </tspan>SSE のまま流す（OpenAI と同じ形）</text>
+<line x1="1006" y1="740" x2="734" y2="740" stroke="#334155" stroke-width="2.2" marker-end="url(#m334155)"/>
+<circle cx="742" cy="726" r="0" />
+<text x="870.0" y="732" text-anchor="middle" font-size="13" fill="#334155"><tspan font-weight="700">12. </tspan>終わり：依頼を「済み」・トークン数</text>
+<line x1="426" y1="790" x2="134" y2="790" stroke="#15803d" stroke-width="2.2" marker-end="url(#m15803d)"/>
+<circle cx="142" cy="776" r="0" />
+<text x="280.0" y="782" text-anchor="middle" font-size="13" fill="#15803d"><tspan font-weight="700">13. </tspan>最後に data: [DONE]</text>
+<line x1="434" y1="840" x2="726" y2="840" stroke="#c2410c" stroke-width="2.2" marker-end="url(#mc2410c)"/>
+<circle cx="442" cy="826" r="0" />
+<text x="580.0" y="832" text-anchor="middle" font-size="13" fill="#c2410c"><tspan font-weight="700">14. </tspan>記録（日時・キー・トークン数・秒だけ）</text>
+<rect x="40" y="910" width="1320" height="58" rx="10" fill="#f5f3ff" stroke="#7c3aed"/>
+<text x="60" y="934" font-size="15" font-weight="700" fill="#7c3aed">取り消し（OpenCode で「止める」・回線が切れた）</text>
+<text x="60" y="956" font-size="13" fill="#334155">Lambda が依頼に取り消しの印を付ける → 常駐が 2 秒ごとに見て気づき、llama-server への接続を切る → 生成が止まる</text>
+<rect x="40" y="980" width="1320" height="58" rx="10" fill="#f8fafc" stroke="#334155"/>
+<text x="60" y="1004" font-size="15" font-weight="700" fill="#334155">同じ依頼が 2 回届いても、処理は 1 回だけ</text>
+<text x="60" y="1026" font-size="13" fill="#334155">「待ち」のときだけ「処理中」にできる条件つきの更新で、受け取れるのは 1 回。受け取る前に PC が落ちても、30 秒でもう一度届く</text>
+<rect x="40" y="1050" width="1320" height="58" rx="10" fill="#fff7ed" stroke="#c2410c"/>
+<text x="60" y="1074" font-size="15" font-weight="700" fill="#c2410c">PC が止まっている・遠隔 API が OFF</text>
+<text x="60" y="1096" font-size="13" fill="#334155">稼働報告（15 秒ごと）が 45 秒より古いか「止まっている」なら、Lambda はすぐ 503 を返す（待たせない）</text>
+</svg>
