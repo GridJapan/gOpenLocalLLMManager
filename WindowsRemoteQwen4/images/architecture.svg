@@ -69,9 +69,9 @@
 
   <rect x="1105" y="420" width="240" height="120" rx="10" fill="#ffffff" stroke="#86efac"/>
   <text x="1225" y="450" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">llama-server</text>
-  <text x="1225" y="474" text-anchor="middle" font-size="13" fill="#334155">Qwen4-35B-A3B</text>
-  <text x="1225" y="494" text-anchor="middle" font-size="13" fill="#334155">Uncensored（画像対応）</text>
-  <text x="1225" y="516" text-anchor="middle" font-size="12" fill="#64748b">文脈 128K・GPU と CPU で分担</text>
+  <text x="1225" y="474" text-anchor="middle" font-size="13" fill="#334155">Qwen4-35B-A3B（2 ビット版）</text>
+  <text x="1225" y="494" text-anchor="middle" font-size="13" fill="#334155">UD-IQ2_XS・画像対応</text>
+  <text x="1225" y="516" text-anchor="middle" font-size="12" fill="#64748b">文脈 128K・生成 約 70 tok/s</text>
 
   <text x="1225" y="580" text-anchor="middle" font-size="13" fill="#14532d" font-weight="700">ポートを開けない</text>
   <text x="1225" y="602" text-anchor="middle" font-size="12" fill="#166534">外からの接続は受けない</text>
